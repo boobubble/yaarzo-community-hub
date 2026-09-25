@@ -8,7 +8,8 @@ import {
   HeartHandshake,
   Home,
   Image,
-  Menu,
+  CircleUser,
+  PanelLeft,
   MessageCircle,
   Moon,
   MoreHorizontal,
@@ -244,23 +245,17 @@ function LeftSidebar({
   );
 }
 
-function MembersPanel({ members, loading, mobile, onClose }: { members: CodyMember[]; loading: boolean; mobile?: boolean; onClose?: () => void }) {
+function MembersPanel({ members, loading, onClose, onSelectMember }: { members: CodyMember[]; loading: boolean; onClose: () => void; onSelectMember: (member: CodyMember) => void }) {
   return (
-    <aside className={`${mobile ? "flex" : "hidden lg:flex"} premium-panel h-full w-[202px] shrink-0 flex-col border-l border-border bg-card`}>
+    <aside className="premium-panel flex h-full w-[202px] shrink-0 flex-col border-l border-border bg-card">
       <header className="flex h-[68px] items-center justify-between border-b border-border px-3.5">
         <div>
           <h2 className="text-[13px] font-extrabold text-foreground">Members</h2>
           <p className="mt-0.5 text-[9px] text-muted-foreground">{members.length ? `${members.length} online` : "Room roster"}</p>
         </div>
-        {mobile ? (
-          <Button variant="ghost" size="icon" onClick={onClose} aria-label="Close members">
-            <X />
-          </Button>
-        ) : (
-          <Button variant="ghost" size="icon" aria-label="Member options" className="text-muted-foreground">
-            <MoreHorizontal />
-          </Button>
-        )}
+        <Button variant="ghost" size="icon" onClick={onClose} aria-label="Close members" title="Close members" className="text-muted-foreground">
+          <X />
+        </Button>
       </header>
       <div className="border-b border-border p-2.5">
         <div className="relative">
@@ -271,7 +266,13 @@ function MembersPanel({ members, loading, mobile, onClose }: { members: CodyMemb
       {members.length ? (
         <div className="min-h-0 flex-1 space-y-0.5 overflow-y-auto p-2 scrollbar-none">
           {members.map((member) => (
-            <div key={member.id} className="member-row flex items-center gap-2 rounded-md px-2 py-1.5 hover:bg-secondary">
+            <button
+              type="button"
+              key={member.id}
+              onClick={() => onSelectMember(member)}
+              aria-label={`Open ${member.name}'s profile`}
+              className="member-row group flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-left hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
               <div className="relative size-8 shrink-0">
                 {member.avatar ? (
                   <img src={member.avatar} alt="" className="size-8 rounded-full border border-border object-cover" referrerPolicy="no-referrer" />
@@ -280,13 +281,14 @@ function MembersPanel({ members, loading, mobile, onClose }: { members: CodyMemb
                 )}
                 <span className="absolute bottom-0 right-0 size-2.5 rounded-full border-2 border-card bg-success shadow-brand" />
               </div>
-              <div className="min-w-0">
+              <div className="min-w-0 flex-1">
                 <p className="truncate text-[10px] font-bold text-foreground">{member.name}</p>
                 <p className="truncate text-[8px] text-muted-foreground">
                   {[member.gender, member.level !== undefined ? `Level ${member.level}` : undefined].filter(Boolean).join(" · ") || "Online"}
                 </p>
               </div>
-            </div>
+              <CircleUser className="size-3.5 shrink-0 text-muted-foreground transition-colors group-hover:text-primary" aria-hidden="true" />
+            </button>
           ))}
         </div>
       ) : (
@@ -303,7 +305,7 @@ function MembersPanel({ members, loading, mobile, onClose }: { members: CodyMemb
       <div className="border-t border-border p-3">
         <p className="text-[8px] font-bold uppercase text-muted-foreground">Profile preview</p>
         <div className="mt-2 rounded-md border border-dashed border-border px-3 py-3 text-center text-[9px] leading-4 text-muted-foreground">
-          Select a member to view their profile.
+          Tap a member to open their profile.
         </div>
       </div>
     </aside>
@@ -374,71 +376,95 @@ function GuestLoginDialog({ open, onOpenChange, onAuthenticated }: { open: boole
   );
 }
 
-function ProfilePanel() {
+type ProfileTarget = { kind: "self" } | { kind: "member"; member: CodyMember };
+
+function ProfilePanel({ target, guestName, onClose, onGuestLogin }: { target: ProfileTarget; guestName?: string; onClose: () => void; onGuestLogin: () => void }) {
+  const member = target.kind === "member" ? target.member : undefined;
+  const title = member ? member.name : guestName ?? "My profile";
+  const subtitle = member
+    ? [member.gender, member.country].filter(Boolean).join(" · ") || "Online in this room"
+    : guestName
+      ? "Guest · CodyChat session"
+      : "Not signed in";
   return (
-    <aside className="premium-panel hidden h-full w-[224px] shrink-0 flex-col border-l border-border bg-sidebar xl:flex">
+    <aside className="premium-panel flex h-full w-[224px] shrink-0 flex-col border-l border-border bg-sidebar">
       <header className="flex h-[68px] items-center justify-between border-b border-border px-3.5">
-        <p className="text-[10px] font-bold uppercase text-muted-foreground">Profile</p>
-        <Button variant="ghost" size="icon" aria-label="Profile options" className="size-8 text-muted-foreground">
-          <MoreHorizontal />
+        <p className="text-[10px] font-bold uppercase text-muted-foreground">{member ? "Member profile" : "My profile"}</p>
+        <Button variant="ghost" size="icon" onClick={onClose} aria-label="Close profile" title="Close profile" className="size-8 text-muted-foreground">
+          <X />
         </Button>
       </header>
-      <div className="profile-glow flex flex-1 flex-col items-center justify-center px-4 text-center">
-        <div className="profile-ring relative mb-4 flex size-20 items-center justify-center rounded-full border-2 border-highlight/70 bg-highlight/10 shadow-highlight">
-          <Users className="size-7 text-highlight" />
-          <span className="absolute bottom-1 right-0 size-3.5 rounded-full border-2 border-sidebar bg-success" />
+      <div className="profile-glow flex flex-1 flex-col items-center justify-center overflow-y-auto px-4 text-center">
+        <div className="profile-ring relative mb-4 flex size-20 items-center justify-center overflow-hidden rounded-full border-2 border-highlight/70 bg-highlight/10 shadow-highlight">
+          {member?.avatar ? (
+            <img src={member.avatar} alt="" className="size-full object-cover" referrerPolicy="no-referrer" />
+          ) : (
+            <CircleUser className="size-8 text-highlight" />
+          )}
         </div>
-        <h2 className="text-sm font-extrabold text-foreground">Member profile</h2>
-        <p className="mt-1 text-[9px] text-muted-foreground">Select a real room member</p>
-        <Button disabled className="accent-button mt-4 h-8 w-full text-[10px]">View profile</Button>
-        <div className="mt-5 grid w-full grid-cols-3 border-y border-border py-3">
+        <h2 className="max-w-full truncate text-sm font-extrabold text-foreground">{title}</h2>
+        <p className="mt-1 text-[9px] text-muted-foreground">{subtitle}</p>
+        {member ? null : guestName ? (
+          <p className="mt-4 rounded-md border border-dashed border-border px-3 py-2 text-[9px] leading-4 text-muted-foreground">
+            Profile editing will be available once registered accounts are connected.
+          </p>
+        ) : (
+          <Button onClick={onGuestLogin} className="accent-button mt-4 h-8 w-full text-[10px]">Continue as guest</Button>
+        )}
+        <div className="mt-5 grid w-full grid-cols-3 gap-1.5">
           {[
             ["—", "Posts"],
             ["—", "Friends"],
-            ["—", "Level"],
+            [member?.level !== undefined ? String(member.level) : "—", "Level"],
           ].map(([value, label]) => (
-            <div key={label} className="text-center">
+            <div key={label} className="rounded-md border border-border bg-card py-2 text-center">
               <p className="text-sm font-extrabold text-foreground">{value}</p>
-              <p className="text-[10px] text-muted-foreground">{label}</p>
+              <p className="text-[9px] text-muted-foreground">{label}</p>
             </div>
           ))}
         </div>
       </div>
-      <div className="border-t border-border p-4">
-        <div className="flex items-center justify-between">
-          <p className="text-[10px] font-bold uppercase text-muted-foreground">Today’s highlights</p>
-          <span className="text-[10px] font-semibold text-primary">Preview</span>
-        </div>
-        <div className="mt-3 grid grid-cols-4 gap-1.5">
-          {[Image, Flame, PenLine, Trophy].map((Icon, index) => (
-            <div key={index} className={`highlight-tile highlight-tile-${index + 1} flex aspect-square items-center justify-center rounded-md border border-border bg-secondary`}>
-              <Icon className="size-4" />
-            </div>
-          ))}
-        </div>
-      </div>
-    </aside>
   );
 }
 
-function EmptyChat({ active }: { active: string }) {
+type PanelControls = {
+  onToggleNav: () => void;
+  onToggleMembers: () => void;
+  onOpenMyProfile: () => void;
+  navOpen: boolean;
+  membersOpen: boolean;
+  profileOpen: boolean;
+  memberCount: number;
+};
+
+function EmptyChat({ active, controls }: { active: string; controls: PanelControls }) {
   const isChat = active === "Chatrooms" || active === "Home";
+  const iconBtn = "size-8 text-muted-foreground data-[on=true]:bg-secondary data-[on=true]:text-primary";
   return (
     <div className="flex min-h-0 flex-1 flex-col">
-      <header className="premium-panel flex h-[68px] shrink-0 items-center justify-between border-b border-border bg-card/80 px-3.5">
+      <header className="premium-panel grid h-[60px] shrink-0 grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-2 border-b border-border bg-card/80 px-2.5 lg:h-[68px] lg:px-3.5">
+        <Button variant="ghost" size="icon" onClick={controls.onToggleNav} data-on={controls.navOpen} aria-label="Toggle navigation" title="Toggle navigation" className={iconBtn}>
+          <PanelLeft />
+        </Button>
         <div className="min-w-0">
           <div className="flex items-center gap-2">
-            <span className="size-2 rounded-full bg-success shadow-brand" />
+            <span className="size-2 shrink-0 rounded-full bg-success shadow-brand" />
             <h1 className="truncate text-[13px] font-extrabold text-foreground">{isChat ? "Community Chat" : active}</h1>
           </div>
-          <p className="mt-1 truncate text-xs text-muted-foreground">{isChat ? "Waiting for CodyChat connection" : "Yaarzo social space"}</p>
+          <p className="mt-1 truncate text-[11px] text-muted-foreground lg:text-xs">{isChat ? "Waiting for CodyChat connection" : "Yaarzo social space"}</p>
         </div>
-        <div className="flex items-center gap-1">
-          <Button variant="ghost" size="icon" aria-label="Search conversation" className="text-muted-foreground">
+        <div className="flex items-center gap-0.5">
+          <Button variant="ghost" size="icon" aria-label="Search conversation" title="Search conversation" className="hidden size-8 text-muted-foreground sm:inline-flex">
             <Search />
           </Button>
-          <Button variant="ghost" size="icon" aria-label="Conversation options" className="text-muted-foreground">
-            <MoreHorizontal />
+          <Button variant="ghost" size="icon" onClick={controls.onToggleMembers} data-on={controls.membersOpen} aria-label="Members" title="Members" className={`relative ${iconBtn}`}>
+            <Users />
+            {controls.memberCount > 0 ? (
+              <span className="absolute -right-0.5 -top-0.5 min-w-4 rounded-full bg-success px-1 text-[8px] font-bold leading-4 text-primary-foreground">{controls.memberCount}</span>
+            ) : null}
+          </Button>
+          <Button variant="ghost" size="icon" onClick={controls.onOpenMyProfile} data-on={controls.profileOpen} aria-label="My profile" title="My profile" className={iconBtn}>
+            <CircleUser />
           </Button>
         </div>
       </header>
@@ -496,6 +522,31 @@ export function YaarzoChat() {
   const [active, setActive] = useState("Chatrooms");
   const [leftOpen, setLeftOpen] = useState(false);
   const [membersOpen, setMembersOpen] = useState(false);
+  const [navDesktop, setNavDesktop] = useState(true);
+  const [membersDesktop, setMembersDesktop] = useState(true);
+  const [profile, setProfile] = useState<ProfileTarget | null>(null);
+  const [isDesktop, setIsDesktop] = useState(true);
+  const [wide, setWide] = useState(true);
+
+  useEffect(() => {
+    const desktopQuery = window.matchMedia("(min-width: 1024px)");
+    const wideQuery = window.matchMedia("(min-width: 1280px)");
+    const sync = () => {
+      setIsDesktop(desktopQuery.matches);
+      setWide(wideQuery.matches);
+      if (!desktopQuery.matches) {
+        setLeftOpen(false);
+        setMembersOpen(false);
+      }
+    };
+    sync();
+    desktopQuery.addEventListener("change", sync);
+    wideQuery.addEventListener("change", sync);
+    return () => {
+      desktopQuery.removeEventListener("change", sync);
+      wideQuery.removeEventListener("change", sync);
+    };
+  }, []);
   const [guestName, setGuestName] = useState<string>();
   const [guestDialogOpen, setGuestDialogOpen] = useState(false);
   const [members, setMembers] = useState<CodyMember[]>([]);
@@ -571,47 +622,103 @@ export function YaarzoChat() {
     setMembers([]);
   };
 
+  const closeDrawers = () => {
+    setLeftOpen(false);
+    setMembersOpen(false);
+    setProfile(null);
+  };
+
   const selectNavigation = (label: string) => {
     setActive(label);
-    setLeftOpen(false);
+    if (!isDesktop) setLeftOpen(false);
   };
+
+  const toggleNav = () => {
+    if (isDesktop) return setNavDesktop((v) => !v);
+    const next = !leftOpen;
+    closeDrawers();
+    setLeftOpen(next);
+  };
+  const toggleMembers = () => {
+    if (isDesktop) {
+      setMembersDesktop((v) => !v);
+      if (!wide) setProfile(null);
+      return;
+    }
+    const next = !membersOpen;
+    closeDrawers();
+    setMembersOpen(next);
+  };
+  const openProfile = (target: ProfileTarget) => {
+    if (!isDesktop) {
+      setLeftOpen(false);
+      setMembersOpen(false);
+    }
+    setProfile(target);
+  };
+  const toggleMyProfile = () => {
+    if (profile?.kind === "self") return setProfile(null);
+    openProfile({ kind: "self" });
+  };
+
+  // Desktop: on narrower desktops, profile temporarily replaces members to protect chat width.
+  const showNavInline = isDesktop && navDesktop;
+  const showMembersInline = isDesktop && membersDesktop && (wide || !profile);
+  const showProfileInline = isDesktop && !!profile;
+  const drawerOpen = !isDesktop && (leftOpen || membersOpen || !!profile);
+
+  useEffect(() => {
+    if (!drawerOpen && !(isDesktop && profile)) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        if (isDesktop) setProfile(null);
+        else closeDrawers();
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    if (drawerOpen) document.body.style.overflow = "hidden";
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      document.body.style.overflow = "";
+    };
+  }, [drawerOpen, isDesktop, profile]);
+
+  const controls: PanelControls = {
+    onToggleNav: toggleNav,
+    onToggleMembers: toggleMembers,
+    onOpenMyProfile: toggleMyProfile,
+    navOpen: isDesktop ? navDesktop : leftOpen,
+    membersOpen: isDesktop ? showMembersInline : membersOpen,
+    profileOpen: profile?.kind === "self",
+    memberCount: members.length,
+  };
+
+  const sidebarProps = { active, onSelect: selectNavigation, guestName, onGuestLogin: () => setGuestDialogOpen(true), onLogout: logout, theme, onThemeChange: changeTheme, appearance, onAppearanceChange: changeAppearance };
 
   return (
     <div className={`${appearance} theme-${theme} h-dvh overflow-hidden bg-background text-foreground transition-colors duration-200`}>
       <div className="flex h-full">
-        <LeftSidebar active={active} onSelect={selectNavigation} guestName={guestName} onGuestLogin={() => setGuestDialogOpen(true)} onLogout={logout} theme={theme} onThemeChange={changeTheme} appearance={appearance} onAppearanceChange={changeAppearance} />
+        {showNavInline ? <LeftSidebar {...sidebarProps} mobile onClose={() => setNavDesktop(false)} /> : null}
 
         <section className="flex min-w-0 flex-1 flex-col bg-background">
-          <div className="premium-panel grid h-14 shrink-0 grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-2 border-b border-border bg-card px-2.5 lg:hidden">
-            <Button variant="ghost" size="icon" onClick={() => setLeftOpen(true)} aria-label="Open navigation">
-              <Menu />
-            </Button>
-            <div className="flex min-w-0 items-center justify-center gap-2 font-display font-extrabold">
-              <HeartHandshake className="size-5 text-highlight" /> Yaarzo
-            </div>
-            <div className="flex items-center gap-0.5"><ThemePicker compact value={theme} onChange={changeTheme} /><AppearanceToggle value={appearance} onChange={changeAppearance} /><Button variant="ghost" size="icon" onClick={() => setMembersOpen(true)} aria-label="Open room members"><Users /></Button></div>
-          </div>
-          <EmptyChat active={active} />
+          <EmptyChat active={active} controls={controls} />
         </section>
 
-        <MembersPanel members={members} loading={membersLoading} />
-        <ProfilePanel />
+        {showMembersInline ? <MembersPanel members={members} loading={membersLoading} onClose={() => setMembersDesktop(false)} onSelectMember={(member) => openProfile({ kind: "member", member })} /> : null}
+        {showProfileInline && profile ? <ProfilePanel target={profile} guestName={guestName} onClose={() => setProfile(null)} onGuestLogin={() => setGuestDialogOpen(true)} /> : null}
       </div>
 
-      {leftOpen ? (
-        <div className="fixed inset-0 z-50 flex lg:hidden">
-          <div className="absolute inset-0 bg-overlay" onClick={() => setLeftOpen(false)} aria-hidden="true" />
-          <div className="relative h-full max-w-[86vw] shadow-2xl">
-            <LeftSidebar active={active} onSelect={selectNavigation} guestName={guestName} onGuestLogin={() => setGuestDialogOpen(true)} onLogout={logout} mobile onClose={() => setLeftOpen(false)} theme={theme} onThemeChange={changeTheme} appearance={appearance} onAppearanceChange={changeAppearance} />
-          </div>
-        </div>
-      ) : null}
-
-      {membersOpen ? (
-        <div className="fixed inset-0 z-50 flex justify-end xl:hidden">
-          <div className="absolute inset-0 bg-overlay" onClick={() => setMembersOpen(false)} aria-hidden="true" />
-          <div className="relative h-full max-w-[88vw] shadow-2xl">
-            <MembersPanel members={members} loading={membersLoading} mobile onClose={() => setMembersOpen(false)} />
+      {drawerOpen ? (
+        <div className={`fixed inset-0 z-50 flex ${leftOpen ? "justify-start" : "justify-end"}`}>
+          <div className="drawer-backdrop absolute inset-0 bg-overlay" onClick={closeDrawers} aria-hidden="true" />
+          <div className={`relative h-full max-w-[88vw] shadow-2xl ${leftOpen ? "drawer-left" : "drawer-right"}`} role="dialog" aria-modal="true">
+            {leftOpen ? (
+              <LeftSidebar {...sidebarProps} mobile onClose={closeDrawers} />
+            ) : membersOpen ? (
+              <MembersPanel members={members} loading={membersLoading} onClose={closeDrawers} onSelectMember={(member) => openProfile({ kind: "member", member })} />
+            ) : profile ? (
+              <ProfilePanel target={profile} guestName={guestName} onClose={closeDrawers} onGuestLogin={() => setGuestDialogOpen(true)} />
+            ) : null}
           </div>
         </div>
       ) : null}
