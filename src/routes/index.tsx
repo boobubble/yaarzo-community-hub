@@ -73,9 +73,9 @@ const themeLabels: Record<YaarzoTheme, string> = {
 
 function ThemePicker({ value, onChange, compact = false }: { value: YaarzoTheme; onChange: (theme: YaarzoTheme) => void; compact?: boolean }) {
   return (
-    <div className={compact ? "w-36" : "w-full"}>
+    <div className={compact ? "w-9" : "w-full"}>
       <Select value={value} onValueChange={(next) => onChange(next as YaarzoTheme)}>
-        <SelectTrigger aria-label="Choose visual theme" className="h-9 border-border bg-secondary/70 text-xs shadow-brand">
+        <SelectTrigger aria-label="Choose visual theme" className={`${compact ? "w-9 px-2 [&>span]:hidden [&>svg:last-child]:hidden" : "w-full"} h-8 border-border bg-secondary/70 text-[9px] shadow-brand`}>
           <Palette className="size-3.5 shrink-0 text-highlight" />
           <SelectValue />
         </SelectTrigger>
@@ -537,14 +537,14 @@ export function YaarzoChat() {
         <LeftSidebar active={active} onSelect={selectNavigation} guestName={guestName} onGuestLogin={() => setGuestDialogOpen(true)} onLogout={logout} theme={theme} onThemeChange={changeTheme} />
 
         <section className="flex min-w-0 flex-1 flex-col bg-background">
-          <div className="premium-panel grid h-14 shrink-0 grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-2 border-b border-border bg-card px-3 lg:hidden">
+          <div className="premium-panel grid h-14 shrink-0 grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-2 border-b border-border bg-card px-2.5 lg:hidden">
             <Button variant="ghost" size="icon" onClick={() => setLeftOpen(true)} aria-label="Open navigation">
               <Menu />
             </Button>
             <div className="flex min-w-0 items-center justify-center gap-2 font-display font-extrabold">
               <HeartHandshake className="size-5 text-highlight" /> Yaarzo
             </div>
-            <div className="flex items-center gap-1"><ThemePicker compact value={theme} onChange={changeTheme} /><Button variant="ghost" size="icon" onClick={() => setMembersOpen(true)} aria-label="Open room members"><Users /></Button></div>
+            <div className="flex items-center gap-0.5"><ThemePicker compact value={theme} onChange={changeTheme} /><Button variant="ghost" size="icon" onClick={() => setMembersOpen(true)} aria-label="Open room members"><Users /></Button></div>
           </div>
           <EmptyChat active={active} />
         </section>
