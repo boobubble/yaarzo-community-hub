@@ -18,4 +18,4 @@
 - [x] Add the related Black theme and an independent persistent light/dark switch
 - [x] Verify all four themes remain readable in light and dark appearances
 - [x] Polish all light appearances with crisp white surfaces, stronger contrast, and restrained prism accents
-- [ ] Add responsive navigation, members, and profile panel controls and drawers
+- [x] Add responsive navigation, members, and profile panel controls and drawers
