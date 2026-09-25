@@ -378,7 +378,7 @@ function GuestLoginDialog({ open, onOpenChange, onAuthenticated }: { open: boole
 
 type ProfileTarget = { kind: "self" } | { kind: "member"; member: CodyMember };
 
-function ProfilePanel({ target, guestName, onClose, onGuestLogin }: { target: ProfileTarget; guestName?: string; onClose: () => void; onGuestLogin: () => void }) {
+function ProfilePanel({ target, guestName, onClose, onGuestLogin }: { target: ProfileTarget; guestName: string | undefined; onClose: () => void; onGuestLogin: () => void }) {
   const member = target.kind === "member" ? target.member : undefined;
   const title = member ? member.name : guestName ?? "My profile";
   const subtitle = member
@@ -424,6 +424,7 @@ function ProfilePanel({ target, guestName, onClose, onGuestLogin }: { target: Pr
           ))}
         </div>
       </div>
+    </aside>
   );
 }
 
