@@ -11,6 +11,7 @@ import {
   Menu,
   MessageCircle,
   MoreHorizontal,
+  Palette,
   Paperclip,
   PenLine,
   Radio,
@@ -62,6 +63,32 @@ type NavItem = {
   badge?: string;
 };
 
+type YaarzoTheme = "glass" | "cyber" | "neon";
+
+const themeLabels: Record<YaarzoTheme, string> = {
+  glass: "Premium Glass",
+  cyber: "Cyberpunk",
+  neon: "Neon Glass",
+};
+
+function ThemePicker({ value, onChange, compact = false }: { value: YaarzoTheme; onChange: (theme: YaarzoTheme) => void; compact?: boolean }) {
+  return (
+    <div className={compact ? "w-36" : "w-full"}>
+      <Select value={value} onValueChange={(next) => onChange(next as YaarzoTheme)}>
+        <SelectTrigger aria-label="Choose visual theme" className="h-9 border-border bg-secondary/70 text-xs shadow-brand">
+          <Palette className="size-3.5 shrink-0 text-highlight" />
+          <SelectValue />
+        </SelectTrigger>
+        <SelectContent>
+          {Object.entries(themeLabels).map(([theme, label]) => (
+            <SelectItem key={theme} value={theme}>{label}</SelectItem>
+          ))}
+        </SelectContent>
+      </Select>
+    </div>
+  );
+}
+
 const primaryNavigation: NavItem[] = [
   { label: "Home", icon: Home },
   { label: "Feed", icon: Compass },
@@ -83,12 +110,12 @@ const personalNavigation: NavItem[] = [
 
 function Brand() {
   return (
-    <div className="flex h-16 items-center gap-3 border-b border-border px-5">
-      <div className="flex size-9 items-center justify-center rounded-md bg-highlight text-highlight-foreground shadow-brand">
+    <div className="flex h-[72px] items-center gap-3 border-b border-border px-4">
+      <div className="flex size-10 items-center justify-center rounded-lg bg-highlight text-highlight-foreground shadow-highlight">
         <HeartHandshake className="size-5" aria-hidden="true" />
       </div>
       <div>
-        <div className="text-xl font-extrabold leading-none text-foreground">Yaarzo</div>
+        <div className="font-display text-xl font-extrabold leading-none text-foreground">Yaarzo</div>
         <div className="mt-1 text-[10px] font-semibold uppercase text-muted-foreground">Connect. Express. Belong.</div>
       </div>
     </div>
@@ -130,6 +157,8 @@ function LeftSidebar({
   onLogout,
   mobile,
   onClose,
+  theme,
+  onThemeChange,
 }: {
   active: string;
   onSelect: (label: string) => void;
@@ -138,9 +167,11 @@ function LeftSidebar({
   onLogout: () => void;
   mobile?: boolean;
   onClose?: () => void;
+  theme: YaarzoTheme;
+  onThemeChange: (theme: YaarzoTheme) => void;
 }) {
   return (
-    <aside className={`${mobile ? "flex" : "hidden lg:flex"} h-full w-[220px] shrink-0 flex-col border-r border-border bg-sidebar`}>
+    <aside className={`${mobile ? "flex" : "hidden lg:flex"} premium-panel h-full w-[232px] shrink-0 flex-col border-r border-border bg-sidebar`}>
       <div className="relative">
         <Brand />
         {mobile ? (
@@ -156,7 +187,8 @@ function LeftSidebar({
         </div>
       </div>
       <Navigation active={active} onSelect={onSelect} />
-      <div className="border-t border-border p-3">
+      <div className="space-y-2 border-t border-border p-3">
+        <ThemePicker value={theme} onChange={onThemeChange} />
         <div className="flex items-center gap-3 rounded-md px-2 py-2">
           <div className="flex size-9 items-center justify-center rounded-full border border-border bg-secondary text-muted-foreground">
             <Users className="size-4" />
@@ -182,7 +214,7 @@ function LeftSidebar({
 
 function MembersPanel({ members, loading, mobile, onClose }: { members: CodyMember[]; loading: boolean; mobile?: boolean; onClose?: () => void }) {
   return (
-    <aside className={`${mobile ? "flex" : "hidden xl:flex"} h-full w-[210px] shrink-0 flex-col border-l border-border bg-card`}>
+    <aside className={`${mobile ? "flex" : "hidden xl:flex"} premium-panel h-full w-[220px] shrink-0 flex-col border-l border-border bg-card`}>
       <header className="flex h-16 items-center justify-between border-b border-border px-5">
         <div>
           <h2 className="font-bold text-foreground">Room members</h2>
@@ -208,7 +240,7 @@ function MembersPanel({ members, loading, mobile, onClose }: { members: CodyMemb
                 ) : (
                   <div className="flex size-9 items-center justify-center rounded-full border border-border bg-secondary text-muted-foreground"><Users className="size-4" /></div>
                 )}
-                <span className="absolute bottom-0 right-0 size-2.5 rounded-full border-2 border-card bg-primary" />
+                <span className="absolute bottom-0 right-0 size-2.5 rounded-full border-2 border-card bg-success shadow-brand" />
               </div>
               <div className="min-w-0">
                 <p className="truncate text-xs font-bold text-foreground">{member.name}</p>
@@ -306,7 +338,7 @@ function GuestLoginDialog({ open, onOpenChange, onAuthenticated }: { open: boole
 
 function ProfilePanel() {
   return (
-    <aside className="hidden h-full w-[240px] shrink-0 flex-col border-l border-border bg-sidebar xl:flex">
+    <aside className="premium-panel hidden h-full w-[250px] shrink-0 flex-col border-l border-border bg-sidebar 2xl:flex">
       <header className="flex h-16 items-center justify-between border-b border-border px-4">
         <p className="text-xs font-bold uppercase text-muted-foreground">Profile</p>
         <Button variant="ghost" size="icon" aria-label="Profile options" className="size-8 text-muted-foreground">
@@ -314,9 +346,9 @@ function ProfilePanel() {
         </Button>
       </header>
       <div className="flex flex-1 flex-col items-center justify-center px-5 text-center">
-        <div className="relative mb-4 flex size-20 items-center justify-center rounded-full border-2 border-highlight/60 bg-highlight/10 shadow-highlight">
+        <div className="relative mb-4 flex size-24 items-center justify-center rounded-full border-2 border-highlight/70 bg-highlight/10 shadow-highlight">
           <Users className="size-8 text-highlight" />
-          <span className="absolute bottom-1 right-0 size-3 rounded-full border-2 border-sidebar bg-muted-foreground" />
+          <span className="absolute bottom-1 right-0 size-3.5 rounded-full border-2 border-sidebar bg-success" />
         </div>
         <h2 className="font-extrabold text-foreground">Guest profile</h2>
         <p className="mt-1 text-xs text-muted-foreground">No CodyChat user selected</p>
@@ -355,10 +387,10 @@ function EmptyChat({ active }: { active: string }) {
   const isChat = active === "Chatrooms" || active === "Home";
   return (
     <div className="flex min-h-0 flex-1 flex-col">
-      <header className="flex h-16 shrink-0 items-center justify-between border-b border-border px-4 sm:px-6">
+      <header className="premium-panel flex h-[72px] shrink-0 items-center justify-between border-b border-border bg-card/80 px-4 sm:px-5">
         <div className="min-w-0">
           <div className="flex items-center gap-2">
-            <span className="size-2 rounded-full bg-muted-foreground" />
+            <span className="size-2 rounded-full bg-success shadow-brand" />
             <h1 className="truncate text-sm font-bold text-foreground">{isChat ? "Community chat" : active}</h1>
           </div>
           <p className="mt-1 truncate text-xs text-muted-foreground">{isChat ? "Waiting for CodyChat connection" : "Yaarzo social space"}</p>
@@ -373,12 +405,12 @@ function EmptyChat({ active }: { active: string }) {
         </div>
       </header>
 
-      <div className="flex h-11 shrink-0 items-center gap-2 overflow-x-auto border-b border-border bg-card/70 px-4 scrollbar-none">
+      <div className="flex h-12 shrink-0 items-center gap-2 overflow-x-auto border-b border-border bg-card/70 px-4 scrollbar-none">
         <span className="flex shrink-0 items-center gap-1.5 text-xs font-bold text-highlight">
           <Flame className="size-3.5" /> Trending
         </span>
         {["Delhi", "Mumbai", "Cricket", "Bollywood", "Travel", "Food", "Music"].map((topic) => (
-          <Button key={topic} variant="outline" size="sm" className="h-7 shrink-0 rounded-full bg-background px-3 text-[10px] text-muted-foreground">
+           <Button key={topic} variant="outline" size="sm" className="h-7 shrink-0 rounded-full border-border bg-secondary/55 px-3 text-[10px] text-muted-foreground hover:border-primary/60 hover:text-foreground">
             {topic}
           </Button>
         ))}
@@ -386,7 +418,7 @@ function EmptyChat({ active }: { active: string }) {
 
       <main className="chat-canvas flex min-h-0 flex-1 items-center justify-center overflow-y-auto px-6 py-10">
         <div className="max-w-sm text-center">
-          <div className="mx-auto mb-5 flex size-16 items-center justify-center rounded-full border border-primary/20 bg-primary/10 text-primary">
+          <div className="mx-auto mb-5 flex size-16 items-center justify-center rounded-2xl border border-primary/40 bg-primary/10 text-primary shadow-brand">
             {isChat ? <MessageCircle className="size-7" /> : <Sparkles className="size-7" />}
           </div>
           <h2 className="text-lg font-extrabold text-foreground">{isChat ? "Your conversations will appear here" : `${active} is coming to Yaarzo`}</h2>
@@ -398,8 +430,8 @@ function EmptyChat({ active }: { active: string }) {
         </div>
       </main>
 
-      <footer className="shrink-0 border-t border-border bg-card/85 p-3 sm:p-4">
-        <div className="mx-auto flex max-w-4xl items-end gap-2 rounded-md border border-border bg-background p-2 focus-within:border-primary/60">
+      <footer className="premium-panel shrink-0 border-t border-border bg-card/90 p-3 sm:p-4">
+        <div className="mx-auto flex max-w-4xl items-end gap-2 rounded-xl border border-border bg-surface-raised p-2 shadow-brand focus-within:border-primary/60">
           <Button variant="ghost" size="icon" disabled aria-label="Attach a file" className="shrink-0 text-muted-foreground">
             <Paperclip />
           </Button>
@@ -430,6 +462,17 @@ export function YaarzoChat() {
   const [guestDialogOpen, setGuestDialogOpen] = useState(false);
   const [members, setMembers] = useState<CodyMember[]>([]);
   const [membersLoading, setMembersLoading] = useState(false);
+  const [theme, setTheme] = useState<YaarzoTheme>("glass");
+
+  useEffect(() => {
+    const savedTheme = window.localStorage.getItem("yaarzo-theme");
+    if (savedTheme === "glass" || savedTheme === "cyber" || savedTheme === "neon") setTheme(savedTheme);
+  }, []);
+
+  const changeTheme = (nextTheme: YaarzoTheme) => {
+    setTheme(nextTheme);
+    window.localStorage.setItem("yaarzo-theme", nextTheme);
+  };
 
   const loadMembers = useCallback(async () => {
     if (!guestName) {
@@ -481,21 +524,19 @@ export function YaarzoChat() {
   };
 
   return (
-    <div className="dark h-dvh overflow-hidden bg-background text-foreground">
+    <div className={`dark theme-${theme} h-dvh overflow-hidden bg-background text-foreground transition-colors duration-200`}>
       <div className="flex h-full">
-        <LeftSidebar active={active} onSelect={selectNavigation} guestName={guestName} onGuestLogin={() => setGuestDialogOpen(true)} onLogout={logout} />
+        <LeftSidebar active={active} onSelect={selectNavigation} guestName={guestName} onGuestLogin={() => setGuestDialogOpen(true)} onLogout={logout} theme={theme} onThemeChange={changeTheme} />
 
         <section className="flex min-w-0 flex-1 flex-col bg-background">
-          <div className="flex h-14 shrink-0 items-center justify-between border-b border-border bg-card px-3 lg:hidden">
+          <div className="premium-panel grid h-14 shrink-0 grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-2 border-b border-border bg-card px-3 lg:hidden">
             <Button variant="ghost" size="icon" onClick={() => setLeftOpen(true)} aria-label="Open navigation">
               <Menu />
             </Button>
-            <div className="flex items-center gap-2 font-extrabold">
+            <div className="flex min-w-0 items-center justify-center gap-2 font-display font-extrabold">
               <HeartHandshake className="size-5 text-highlight" /> Yaarzo
             </div>
-            <Button variant="ghost" size="icon" onClick={() => setMembersOpen(true)} aria-label="Open room members">
-              <Users />
-            </Button>
+            <div className="flex items-center gap-1"><ThemePicker compact value={theme} onChange={changeTheme} /><Button variant="ghost" size="icon" onClick={() => setMembersOpen(true)} aria-label="Open room members"><Users /></Button></div>
           </div>
           <EmptyChat active={active} />
         </section>
@@ -508,7 +549,7 @@ export function YaarzoChat() {
         <div className="fixed inset-0 z-50 flex lg:hidden">
           <div className="absolute inset-0 bg-overlay" onClick={() => setLeftOpen(false)} aria-hidden="true" />
           <div className="relative h-full max-w-[86vw] shadow-2xl">
-            <LeftSidebar active={active} onSelect={selectNavigation} guestName={guestName} onGuestLogin={() => setGuestDialogOpen(true)} onLogout={logout} mobile onClose={() => setLeftOpen(false)} />
+            <LeftSidebar active={active} onSelect={selectNavigation} guestName={guestName} onGuestLogin={() => setGuestDialogOpen(true)} onLogout={logout} mobile onClose={() => setLeftOpen(false)} theme={theme} onThemeChange={changeTheme} />
           </div>
         </div>
       ) : null}
