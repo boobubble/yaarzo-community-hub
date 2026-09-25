@@ -15,3 +15,5 @@
 - [x] Verify all three themes on desktop and mobile without changing CodyChat behavior
 - [x] Correct the premium chatroom to closely match the approved dense four-panel references
 - [x] Mix reference-inspired pink, violet, cyan, green, and amber accents across all three themes
+- [x] Add the related Black theme and an independent persistent light/dark switch
+- [x] Verify all four themes remain readable in light and dark appearances
