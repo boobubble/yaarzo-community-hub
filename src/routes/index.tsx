@@ -424,6 +424,7 @@ function ProfilePanel({ target, guestName, onClose, onGuestLogin }: { target: Pr
           ))}
         </div>
       </div>
+    </aside>
   );
 }
 
