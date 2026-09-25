@@ -530,7 +530,7 @@ export function YaarzoChat() {
   const [wide, setWide] = useState(true);
 
   useEffect(() => {
-    const desktopQuery = window.matchMedia("(min-width: 1024px)");
+    const desktopQuery = window.matchMedia("(min-width: 768px)");
     const wideQuery = window.matchMedia("(min-width: 1280px)");
     const sync = () => {
       setIsDesktop(desktopQuery.matches);
