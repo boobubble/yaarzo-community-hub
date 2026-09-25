@@ -13,3 +13,4 @@
 - [x] Polish the existing chatroom into the three approved premium visual themes
 - [x] Add an in-app theme picker and preserve each user's selection locally
 - [x] Verify all three themes on desktop and mobile without changing CodyChat behavior
+- [x] Correct the premium chatroom to closely match the approved dense four-panel references
