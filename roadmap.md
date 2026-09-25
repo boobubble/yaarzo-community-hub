@@ -10,6 +10,6 @@
 - [x] Phase 1B.1: preserve upstream cookies and request token in an encrypted HttpOnly server session
 - [x] Phase 1B.1: add the existing-style guest form without redesigning Yaarzo
 - [x] Phase 1B.1: verify real login, refresh persistence, two-session member presence, and logout
-- [ ] Polish the existing chatroom into the three approved premium visual themes
-- [ ] Add an in-app theme picker and preserve each user's selection locally
-- [ ] Verify all three themes on desktop and mobile without changing CodyChat behavior
+- [x] Polish the existing chatroom into the three approved premium visual themes
+- [x] Add an in-app theme picker and preserve each user's selection locally
+- [x] Verify all three themes on desktop and mobile without changing CodyChat behavior
