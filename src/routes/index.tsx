@@ -17,7 +17,7 @@ import {
   Radio,
   Search,
   Send,
-  Sparkles,
+  ShieldCheck,
   Trophy,
   UserPlus,
   Users,
@@ -110,14 +110,15 @@ const personalNavigation: NavItem[] = [
 
 function Brand() {
   return (
-    <div className="flex h-[72px] items-center gap-3 border-b border-border px-4">
-      <div className="flex size-10 items-center justify-center rounded-lg bg-highlight text-highlight-foreground shadow-highlight">
-        <HeartHandshake className="size-5" aria-hidden="true" />
+    <div className="flex h-[68px] items-center gap-2.5 border-b border-sidebar-border px-3.5">
+      <div className="brand-mark flex size-9 items-center justify-center rounded-lg text-highlight-foreground">
+        <HeartHandshake className="size-[18px]" aria-hidden="true" />
       </div>
-      <div>
-        <div className="font-display text-xl font-extrabold leading-none text-foreground">Yaarzo</div>
-        <div className="mt-1 text-[10px] font-semibold uppercase text-muted-foreground">Connect. Express. Belong.</div>
+      <div className="min-w-0">
+        <div className="font-display text-[19px] font-extrabold italic leading-none text-foreground">Yaarzo</div>
+        <div className="mt-1 truncate text-[8px] font-bold uppercase text-muted-foreground">Chat · Connect · Belong</div>
       </div>
+      <MoreHorizontal className="ml-auto size-4 text-muted-foreground" aria-hidden="true" />
     </div>
   );
 }
@@ -130,9 +131,9 @@ function Navigation({ active, onSelect }: { active: string; onSelect: (label: st
         key={label}
         variant="ghost"
         onClick={() => onSelect(label)}
-        className={`h-10 w-full justify-start gap-3 px-3 font-medium ${selected ? "bg-sidebar-accent text-sidebar-primary" : "text-sidebar-foreground/70 hover:text-sidebar-foreground"}`}
+        className={`nav-row h-8 w-full justify-start gap-2.5 rounded-md px-2.5 text-[11px] font-semibold ${selected ? "active-glow bg-sidebar-accent text-sidebar-primary" : "text-sidebar-foreground/70 hover:bg-sidebar-accent/50 hover:text-sidebar-foreground"}`}
       >
-        <Icon className="size-[18px]" aria-hidden="true" />
+        <Icon className={`size-4 ${selected ? "text-highlight" : ""}`} aria-hidden="true" />
         <span className="truncate">{label}</span>
         {badge ? <span className="ml-auto rounded-full bg-primary px-2 py-0.5 text-[10px] text-primary-foreground">{badge}</span> : null}
       </Button>
@@ -140,11 +141,12 @@ function Navigation({ active, onSelect }: { active: string; onSelect: (label: st
   };
 
   return (
-    <nav className="flex min-h-0 flex-1 flex-col overflow-y-auto px-3 py-4" aria-label="Yaarzo navigation">
-      <div className="space-y-1">{primaryNavigation.map(renderItem)}</div>
-      <div className="my-4 border-t border-border" />
-      <p className="mb-2 px-3 text-[10px] font-bold uppercase text-muted-foreground">Your space</p>
-      <div className="space-y-1">{personalNavigation.map(renderItem)}</div>
+    <nav className="flex min-h-0 flex-1 flex-col overflow-y-auto px-2.5 py-2.5 scrollbar-none" aria-label="Yaarzo navigation">
+      <div className="space-y-0.5">{primaryNavigation.slice(0, 4).map(renderItem)}</div>
+      <p className="mb-1 mt-2.5 px-2.5 text-[8px] font-extrabold uppercase text-muted-foreground">Community</p>
+      <div className="space-y-0.5">{primaryNavigation.slice(4).map(renderItem)}</div>
+      <p className="mb-1 mt-2.5 px-2.5 text-[8px] font-extrabold uppercase text-muted-foreground">Social</p>
+      <div className="space-y-0.5">{personalNavigation.map(renderItem)}</div>
     </nav>
   );
 }
@@ -171,7 +173,7 @@ function LeftSidebar({
   onThemeChange: (theme: YaarzoTheme) => void;
 }) {
   return (
-    <aside className={`${mobile ? "flex" : "hidden lg:flex"} premium-panel h-full w-[232px] shrink-0 flex-col border-r border-border bg-sidebar`}>
+    <aside className={`${mobile ? "flex" : "hidden lg:flex"} premium-panel h-full w-[208px] shrink-0 flex-col border-r border-sidebar-border bg-sidebar`}>
       <div className="relative">
         <Brand />
         {mobile ? (
@@ -180,22 +182,22 @@ function LeftSidebar({
           </Button>
         ) : null}
       </div>
-      <div className="px-4 pt-4">
+      <div className="px-2.5 pt-2.5">
         <div className="relative">
-          <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
-          <Input aria-label="Search Yaarzo" placeholder="Search Yaarzo" className="h-10 border-border bg-background/60 pl-9" />
+          <Search className="pointer-events-none absolute left-2.5 top-1/2 size-3.5 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
+          <Input aria-label="Search Yaarzo" placeholder="Search rooms, users, posts…" className="h-8 border-sidebar-border bg-background/55 pl-8 text-[10px]" />
         </div>
       </div>
       <Navigation active={active} onSelect={onSelect} />
-      <div className="space-y-2 border-t border-border p-3">
+      <div className="space-y-2 border-t border-sidebar-border p-2.5">
         <ThemePicker value={theme} onChange={onThemeChange} />
-        <div className="flex items-center gap-3 rounded-md px-2 py-2">
-          <div className="flex size-9 items-center justify-center rounded-full border border-border bg-secondary text-muted-foreground">
+        <div className="flex items-center gap-2 rounded-md border border-sidebar-border bg-background/35 px-2 py-1.5">
+          <div className="flex size-8 items-center justify-center rounded-full border border-border bg-secondary text-muted-foreground">
             <Users className="size-4" />
           </div>
           <div className="min-w-0 flex-1">
-            <p className="truncate text-sm font-semibold text-foreground">{guestName ?? "Guest"}</p>
-            <p className="truncate text-xs text-muted-foreground">{guestName ? "Connected to CodyChat" : "Sign in through CodyChat"}</p>
+            <p className="truncate text-[11px] font-bold text-foreground">{guestName ?? "Guest"}</p>
+            <p className="truncate text-[8px] text-muted-foreground">{guestName ? "Online through CodyChat" : "Continue to join chat"}</p>
           </div>
           <Button
             variant="ghost"
@@ -214,11 +216,11 @@ function LeftSidebar({
 
 function MembersPanel({ members, loading, mobile, onClose }: { members: CodyMember[]; loading: boolean; mobile?: boolean; onClose?: () => void }) {
   return (
-    <aside className={`${mobile ? "flex" : "hidden xl:flex"} premium-panel h-full w-[220px] shrink-0 flex-col border-l border-border bg-card`}>
-      <header className="flex h-16 items-center justify-between border-b border-border px-5">
+    <aside className={`${mobile ? "flex" : "hidden lg:flex"} premium-panel h-full w-[202px] shrink-0 flex-col border-l border-border bg-card`}>
+      <header className="flex h-[68px] items-center justify-between border-b border-border px-3.5">
         <div>
-          <h2 className="font-bold text-foreground">Room members</h2>
-          <p className="mt-0.5 text-xs text-muted-foreground">{members.length ? `${members.length} online` : "Online users"}</p>
+          <h2 className="text-[13px] font-extrabold text-foreground">Members</h2>
+          <p className="mt-0.5 text-[9px] text-muted-foreground">{members.length ? `${members.length} online` : "Room roster"}</p>
         </div>
         {mobile ? (
           <Button variant="ghost" size="icon" onClick={onClose} aria-label="Close members">
@@ -230,21 +232,27 @@ function MembersPanel({ members, loading, mobile, onClose }: { members: CodyMemb
           </Button>
         )}
       </header>
+      <div className="border-b border-border p-2.5">
+        <div className="relative">
+          <Search className="pointer-events-none absolute left-2.5 top-1/2 size-3 -translate-y-1/2 text-muted-foreground" />
+          <Input disabled aria-label="Search room members" placeholder="Search members…" className="h-8 bg-background/45 pl-7 text-[9px]" />
+        </div>
+      </div>
       {members.length ? (
-        <div className="min-h-0 flex-1 space-y-1 overflow-y-auto p-3 scrollbar-none">
+        <div className="min-h-0 flex-1 space-y-0.5 overflow-y-auto p-2 scrollbar-none">
           {members.map((member) => (
-            <div key={member.id} className="flex items-center gap-3 rounded-md px-2 py-2.5 hover:bg-secondary">
-              <div className="relative size-9 shrink-0">
+            <div key={member.id} className="member-row flex items-center gap-2 rounded-md px-2 py-1.5 hover:bg-secondary">
+              <div className="relative size-8 shrink-0">
                 {member.avatar ? (
-                  <img src={member.avatar} alt="" className="size-9 rounded-full border border-border object-cover" referrerPolicy="no-referrer" />
+                  <img src={member.avatar} alt="" className="size-8 rounded-full border border-border object-cover" referrerPolicy="no-referrer" />
                 ) : (
-                  <div className="flex size-9 items-center justify-center rounded-full border border-border bg-secondary text-muted-foreground"><Users className="size-4" /></div>
+                  <div className="flex size-8 items-center justify-center rounded-full border border-border bg-secondary text-muted-foreground"><Users className="size-3.5" /></div>
                 )}
                 <span className="absolute bottom-0 right-0 size-2.5 rounded-full border-2 border-card bg-success shadow-brand" />
               </div>
               <div className="min-w-0">
-                <p className="truncate text-xs font-bold text-foreground">{member.name}</p>
-                <p className="truncate text-[10px] text-muted-foreground">
+                <p className="truncate text-[10px] font-bold text-foreground">{member.name}</p>
+                <p className="truncate text-[8px] text-muted-foreground">
                   {[member.gender, member.level !== undefined ? `Level ${member.level}` : undefined].filter(Boolean).join(" · ") || "Online"}
                 </p>
               </div>
@@ -262,9 +270,9 @@ function MembersPanel({ members, loading, mobile, onClose }: { members: CodyMemb
           </p>
         </div>
       )}
-      <div className="border-t border-border p-5">
-        <p className="text-[10px] font-bold uppercase text-muted-foreground">Profile & highlights</p>
-        <div className="mt-3 rounded-md border border-dashed border-border px-4 py-5 text-center text-xs leading-5 text-muted-foreground">
+      <div className="border-t border-border p-3">
+        <p className="text-[8px] font-bold uppercase text-muted-foreground">Profile preview</p>
+        <div className="mt-2 rounded-md border border-dashed border-border px-3 py-3 text-center text-[9px] leading-4 text-muted-foreground">
           Select a member to view their profile.
         </div>
       </div>
@@ -338,21 +346,21 @@ function GuestLoginDialog({ open, onOpenChange, onAuthenticated }: { open: boole
 
 function ProfilePanel() {
   return (
-    <aside className="premium-panel hidden h-full w-[250px] shrink-0 flex-col border-l border-border bg-sidebar 2xl:flex">
-      <header className="flex h-16 items-center justify-between border-b border-border px-4">
-        <p className="text-xs font-bold uppercase text-muted-foreground">Profile</p>
+    <aside className="premium-panel hidden h-full w-[224px] shrink-0 flex-col border-l border-border bg-sidebar xl:flex">
+      <header className="flex h-[68px] items-center justify-between border-b border-border px-3.5">
+        <p className="text-[10px] font-bold uppercase text-muted-foreground">Profile</p>
         <Button variant="ghost" size="icon" aria-label="Profile options" className="size-8 text-muted-foreground">
           <MoreHorizontal />
         </Button>
       </header>
-      <div className="flex flex-1 flex-col items-center justify-center px-5 text-center">
-        <div className="relative mb-4 flex size-24 items-center justify-center rounded-full border-2 border-highlight/70 bg-highlight/10 shadow-highlight">
-          <Users className="size-8 text-highlight" />
+      <div className="profile-glow flex flex-1 flex-col items-center justify-center px-4 text-center">
+        <div className="profile-ring relative mb-4 flex size-20 items-center justify-center rounded-full border-2 border-highlight/70 bg-highlight/10 shadow-highlight">
+          <Users className="size-7 text-highlight" />
           <span className="absolute bottom-1 right-0 size-3.5 rounded-full border-2 border-sidebar bg-success" />
         </div>
-        <h2 className="font-extrabold text-foreground">Guest profile</h2>
-        <p className="mt-1 text-xs text-muted-foreground">No CodyChat user selected</p>
-        <Button disabled className="mt-5 w-full bg-primary">View profile</Button>
+        <h2 className="text-sm font-extrabold text-foreground">Member profile</h2>
+        <p className="mt-1 text-[9px] text-muted-foreground">Select a real room member</p>
+        <Button disabled className="mt-4 h-8 w-full text-[10px]">View profile</Button>
         <div className="mt-5 grid w-full grid-cols-3 border-y border-border py-3">
           {[
             ["—", "Posts"],
@@ -387,11 +395,11 @@ function EmptyChat({ active }: { active: string }) {
   const isChat = active === "Chatrooms" || active === "Home";
   return (
     <div className="flex min-h-0 flex-1 flex-col">
-      <header className="premium-panel flex h-[72px] shrink-0 items-center justify-between border-b border-border bg-card/80 px-4 sm:px-5">
+      <header className="premium-panel flex h-[68px] shrink-0 items-center justify-between border-b border-border bg-card/80 px-3.5">
         <div className="min-w-0">
           <div className="flex items-center gap-2">
             <span className="size-2 rounded-full bg-success shadow-brand" />
-            <h1 className="truncate text-sm font-bold text-foreground">{isChat ? "Community chat" : active}</h1>
+            <h1 className="truncate text-[13px] font-extrabold text-foreground">{isChat ? "Community Chat" : active}</h1>
           </div>
           <p className="mt-1 truncate text-xs text-muted-foreground">{isChat ? "Waiting for CodyChat connection" : "Yaarzo social space"}</p>
         </div>
@@ -405,24 +413,24 @@ function EmptyChat({ active }: { active: string }) {
         </div>
       </header>
 
-      <div className="flex h-12 shrink-0 items-center gap-2 overflow-x-auto border-b border-border bg-card/70 px-4 scrollbar-none">
+      <div className="flex h-10 shrink-0 items-center gap-1.5 overflow-x-auto border-b border-border bg-card/70 px-3 scrollbar-none">
         <span className="flex shrink-0 items-center gap-1.5 text-xs font-bold text-highlight">
           <Flame className="size-3.5" /> Trending
         </span>
         {["Delhi", "Mumbai", "Cricket", "Bollywood", "Travel", "Food", "Music"].map((topic) => (
-           <Button key={topic} variant="outline" size="sm" className="h-7 shrink-0 rounded-full border-border bg-secondary/55 px-3 text-[10px] text-muted-foreground hover:border-primary/60 hover:text-foreground">
+           <Button key={topic} variant="outline" size="sm" className="h-6 shrink-0 rounded-full border-border bg-secondary/55 px-2.5 text-[9px] text-muted-foreground hover:border-primary/60 hover:text-foreground">
             {topic}
           </Button>
         ))}
       </div>
 
       <main className="chat-canvas flex min-h-0 flex-1 items-center justify-center overflow-y-auto px-6 py-10">
-        <div className="max-w-sm text-center">
-          <div className="mx-auto mb-5 flex size-16 items-center justify-center rounded-2xl border border-primary/40 bg-primary/10 text-primary shadow-brand">
-            {isChat ? <MessageCircle className="size-7" /> : <Sparkles className="size-7" />}
+        <div className="empty-state max-w-xs text-center">
+          <div className="mx-auto mb-4 flex size-14 items-center justify-center rounded-xl border border-primary/45 bg-primary/10 text-primary shadow-brand">
+            {isChat ? <MessageCircle className="size-6" /> : <HeartHandshake className="size-6" />}
           </div>
-          <h2 className="text-lg font-extrabold text-foreground">{isChat ? "Your conversations will appear here" : `${active} is coming to Yaarzo`}</h2>
-          <p className="mt-2 text-sm leading-6 text-muted-foreground">
+          <h2 className="text-base font-extrabold text-foreground">{isChat ? "Your conversations will appear here" : `${active} is coming to Yaarzo`}</h2>
+          <p className="mt-2 text-[11px] leading-5 text-muted-foreground">
             {isChat
               ? "No sample messages were added. Your existing rooms and chat history can be connected in the backend phase."
               : "This is a navigation preview only. No data or activity is being created for this section."}
@@ -430,8 +438,8 @@ function EmptyChat({ active }: { active: string }) {
         </div>
       </main>
 
-      <footer className="premium-panel shrink-0 border-t border-border bg-card/90 p-3 sm:p-4">
-        <div className="mx-auto flex max-w-4xl items-end gap-2 rounded-xl border border-border bg-surface-raised p-2 shadow-brand focus-within:border-primary/60">
+      <footer className="premium-panel shrink-0 border-t border-border bg-card/90 p-2.5">
+        <div className="mx-auto flex max-w-4xl items-end gap-1.5 rounded-lg border border-border bg-surface-raised p-1.5 shadow-brand focus-within:border-primary/60">
           <Button variant="ghost" size="icon" disabled aria-label="Attach a file" className="shrink-0 text-muted-foreground">
             <Paperclip />
           </Button>
