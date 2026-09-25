@@ -61,6 +61,7 @@ type NavItem = {
   label: string;
   icon: typeof Home;
   badge?: string;
+  tone?: "violet" | "pink" | "cyan" | "amber" | "green";
 };
 
 type YaarzoTheme = "glass" | "cyber" | "neon";
@@ -75,9 +76,10 @@ function ThemePicker({ value, onChange, compact = false }: { value: YaarzoTheme;
   return (
     <div className={compact ? "w-9" : "w-full"}>
       <Select value={value} onValueChange={(next) => onChange(next as YaarzoTheme)}>
-        <SelectTrigger aria-label="Choose visual theme" className={`${compact ? "w-9 px-2 [&>span]:hidden [&>svg:last-child]:hidden" : "w-full"} h-8 border-border bg-secondary/70 text-[9px] shadow-brand`}>
+        <SelectTrigger aria-label="Choose visual theme" className={`${compact ? "w-9 px-2 [&>span]:hidden [&>svg:last-child]:hidden" : "w-full"} theme-trigger h-8 border-border bg-secondary/70 text-[9px] shadow-brand`}>
           <Palette className="size-3.5 shrink-0 text-highlight" />
           <SelectValue />
+          {!compact ? <span className="ml-auto flex items-center gap-0.5" aria-hidden="true"><i className="size-1.5 rounded-full bg-highlight" /><i className="size-1.5 rounded-full bg-cyan" /><i className="size-1.5 rounded-full bg-amber" /></span> : null}
         </SelectTrigger>
         <SelectContent>
           {Object.entries(themeLabels).map(([theme, label]) => (
@@ -90,22 +92,22 @@ function ThemePicker({ value, onChange, compact = false }: { value: YaarzoTheme;
 }
 
 const primaryNavigation: NavItem[] = [
-  { label: "Home", icon: Home },
-  { label: "Feed", icon: Compass },
-  { label: "Trending", icon: Flame },
-  { label: "Find Friends", icon: UserPlus },
-  { label: "Chatrooms", icon: MessageCircle },
-  { label: "Poetry / Shayari", icon: PenLine },
-  { label: "Competitions", icon: Trophy },
-  { label: "Confessions", icon: HeartHandshake },
-  { label: "Live Arena", icon: Radio },
-  { label: "Leaderboard", icon: Crown },
+  { label: "Home", icon: Home, tone: "cyan" },
+  { label: "Feed", icon: Compass, tone: "amber" },
+  { label: "Trending", icon: Flame, tone: "pink" },
+  { label: "Find Friends", icon: UserPlus, tone: "violet" },
+  { label: "Chatrooms", icon: MessageCircle, tone: "cyan" },
+  { label: "Poetry / Shayari", icon: PenLine, tone: "violet" },
+  { label: "Competitions", icon: Trophy, tone: "amber" },
+  { label: "Confessions", icon: HeartHandshake, tone: "pink" },
+  { label: "Live Arena", icon: Radio, tone: "pink" },
+  { label: "Leaderboard", icon: Crown, tone: "amber" },
 ];
 
 const personalNavigation: NavItem[] = [
-  { label: "Friend Requests", icon: Users },
-  { label: "Notifications", icon: Bell },
-  { label: "Direct Messages", icon: Send },
+  { label: "Friend Requests", icon: Users, tone: "cyan" },
+  { label: "Notifications", icon: Bell, tone: "pink" },
+  { label: "Direct Messages", icon: Send, tone: "violet" },
 ];
 
 function Brand() {
@@ -124,7 +126,7 @@ function Brand() {
 }
 
 function Navigation({ active, onSelect }: { active: string; onSelect: (label: string) => void }) {
-  const renderItem = ({ label, icon: Icon, badge }: NavItem) => {
+  const renderItem = ({ label, icon: Icon, badge, tone = "violet" }: NavItem) => {
     const selected = active === label;
     return (
       <Button
@@ -133,9 +135,9 @@ function Navigation({ active, onSelect }: { active: string; onSelect: (label: st
         onClick={() => onSelect(label)}
         className={`nav-row h-8 w-full justify-start gap-2.5 rounded-md px-2.5 text-[11px] font-semibold ${selected ? "active-glow bg-sidebar-accent text-sidebar-primary" : "text-sidebar-foreground/70 hover:bg-sidebar-accent/50 hover:text-sidebar-foreground"}`}
       >
-        <Icon className={`size-4 ${selected ? "text-highlight" : ""}`} aria-hidden="true" />
+        <Icon className={`nav-icon nav-icon-${tone} size-4 ${selected ? "is-selected" : ""}`} aria-hidden="true" />
         <span className="truncate">{label}</span>
-        {badge ? <span className="ml-auto rounded-full bg-primary px-2 py-0.5 text-[10px] text-primary-foreground">{badge}</span> : null}
+        {badge ? <span className="ml-auto rounded-full bg-alert px-2 py-0.5 text-[10px] text-alert-foreground shadow-alert">{badge}</span> : null}
       </Button>
     );
   };
@@ -335,7 +337,7 @@ function GuestLoginDialog({ open, onOpenChange, onAuthenticated }: { open: boole
             <Input id="guest-birth-date" name="birthDate" type="date" required />
           </div>
           {error ? <p role="alert" className="text-xs text-destructive">{error}</p> : null}
-          <Button type="submit" className="w-full" disabled={submitting || !gender}>
+          <Button type="submit" className="accent-button w-full" disabled={submitting || !gender}>
             {submitting ? "Connecting…" : "Continue as Guest"}
           </Button>
         </form>
@@ -360,7 +362,7 @@ function ProfilePanel() {
         </div>
         <h2 className="text-sm font-extrabold text-foreground">Member profile</h2>
         <p className="mt-1 text-[9px] text-muted-foreground">Select a real room member</p>
-        <Button disabled className="mt-4 h-8 w-full text-[10px]">View profile</Button>
+        <Button disabled className="accent-button mt-4 h-8 w-full text-[10px]">View profile</Button>
         <div className="mt-5 grid w-full grid-cols-3 border-y border-border py-3">
           {[
             ["—", "Posts"],
@@ -381,7 +383,7 @@ function ProfilePanel() {
         </div>
         <div className="mt-3 grid grid-cols-4 gap-1.5">
           {[Image, Flame, PenLine, Trophy].map((Icon, index) => (
-            <div key={index} className="flex aspect-square items-center justify-center rounded-md border border-border bg-secondary text-muted-foreground">
+            <div key={index} className={`highlight-tile highlight-tile-${index + 1} flex aspect-square items-center justify-center rounded-md border border-border bg-secondary`}>
               <Icon className="size-4" />
             </div>
           ))}
@@ -418,7 +420,7 @@ function EmptyChat({ active }: { active: string }) {
           <Flame className="size-3.5" /> Trending
         </span>
         {["Delhi", "Mumbai", "Cricket", "Bollywood", "Travel", "Food", "Music"].map((topic) => (
-           <Button key={topic} variant="outline" size="sm" className="h-6 shrink-0 rounded-full border-border bg-secondary/55 px-2.5 text-[9px] text-muted-foreground hover:border-primary/60 hover:text-foreground">
+           <Button key={topic} variant="outline" size="sm" className="topic-chip h-6 shrink-0 rounded-full border-border bg-secondary/55 px-2.5 text-[9px] text-muted-foreground hover:text-foreground">
             {topic}
           </Button>
         ))}
@@ -453,7 +455,7 @@ function EmptyChat({ active }: { active: string }) {
           <Button variant="ghost" size="icon" disabled aria-label="Add media" className="hidden shrink-0 text-muted-foreground sm:inline-flex">
             <Image />
           </Button>
-          <Button size="icon" disabled aria-label="Send message" className="shrink-0">
+          <Button size="icon" disabled aria-label="Send message" className="accent-button shrink-0">
             <Send />
           </Button>
         </div>

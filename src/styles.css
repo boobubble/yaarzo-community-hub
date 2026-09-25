@@ -65,6 +65,10 @@
   --color-highlight-foreground: var(--highlight-foreground);
   --color-success: var(--success);
   --color-surface-raised: var(--surface-raised);
+  --color-cyan: var(--cyan);
+  --color-amber: var(--amber);
+  --color-alert: var(--alert);
+  --color-alert-foreground: var(--alert-foreground);
 }
 
 :root {
@@ -106,6 +110,12 @@
   --highlight-foreground: oklch(0.99 0.005 270);
   --success: oklch(0.78 0.18 160);
   --surface-raised: oklch(0.205 0.055 274);
+  --cyan: oklch(0.78 0.16 205);
+  --amber: oklch(0.82 0.18 78);
+  --alert: oklch(0.66 0.28 350);
+  --alert-foreground: oklch(0.99 0.005 270);
+  --button-start: oklch(0.67 0.27 322);
+  --button-end: oklch(0.58 0.25 281);
 }
 
 .dark {
@@ -173,6 +183,12 @@
   --highlight-foreground: oklch(0.99 0.006 275);
   --success: oklch(0.79 0.19 160);
   --surface-raised: oklch(0.18 0.06 276);
+  --cyan: oklch(0.78 0.16 205);
+  --amber: oklch(0.83 0.17 82);
+  --alert: oklch(0.67 0.28 351);
+  --alert-foreground: oklch(0.99 0.006 275);
+  --button-start: oklch(0.67 0.27 322);
+  --button-end: oklch(0.58 0.25 281);
   --panel-sheen: oklch(0.7 0.2 303 / 8%);
   --canvas-glow: oklch(0.61 0.23 288 / 10%);
   --panel-depth: oklch(0.055 0.025 274 / 42%);
@@ -208,6 +224,12 @@
   --highlight-foreground: oklch(0.99 0.006 270);
   --success: oklch(0.8 0.19 165);
   --surface-raised: oklch(0.175 0.065 268);
+  --cyan: oklch(0.82 0.16 198);
+  --amber: oklch(0.85 0.18 88);
+  --alert: oklch(0.68 0.29 349);
+  --alert-foreground: oklch(0.99 0.006 270);
+  --button-start: oklch(0.75 0.2 213);
+  --button-end: oklch(0.6 0.27 291);
   --panel-sheen: oklch(0.73 0.19 230 / 9%);
   --canvas-glow: oklch(0.62 0.24 287 / 11%);
   --panel-depth: oklch(0.045 0.024 266 / 55%);
@@ -243,6 +265,12 @@
   --highlight-foreground: oklch(0.99 0.006 285);
   --success: oklch(0.81 0.2 158);
   --surface-raised: oklch(0.19 0.08 288);
+  --cyan: oklch(0.8 0.18 205);
+  --amber: oklch(0.86 0.18 85);
+  --alert: oklch(0.7 0.3 350);
+  --alert-foreground: oklch(0.99 0.006 285);
+  --button-start: oklch(0.72 0.29 337);
+  --button-end: oklch(0.58 0.29 285);
   --panel-sheen: oklch(0.74 0.28 325 / 10%);
   --canvas-glow: oklch(0.69 0.27 310 / 12%);
   --panel-depth: oklch(0.05 0.03 283 / 48%);
@@ -279,6 +307,7 @@
   --color-overlay: var(--overlay);
   --shadow-brand: 0 8px 24px oklch(0.55 0.22 282 / 25%);
   --shadow-highlight: 0 0 30px oklch(0.67 0.29 330 / 32%);
+  --shadow-alert: 0 0 16px color-mix(in oklab, var(--alert) 35%, transparent);
 }
 
 @utility scrollbar-none {
@@ -309,14 +338,40 @@
 }
 
 @utility brand-mark {
-  background-image: linear-gradient(145deg, var(--highlight), var(--primary));
+  background-image: linear-gradient(145deg, var(--highlight), var(--primary) 58%, var(--cyan));
   box-shadow: 0 0 22px color-mix(in oklab, var(--highlight) 45%, transparent);
+}
+
+@utility accent-button {
+  background-image: linear-gradient(115deg, var(--button-start), var(--button-end));
+  color: var(--primary-foreground);
+  box-shadow: 0 0 18px color-mix(in oklab, var(--button-start) 24%, transparent);
+  &:hover {
+    filter: brightness(1.1);
+  }
 }
 
 .nav-row,
 .member-row {
   transition: color 160ms ease, background-color 160ms ease, box-shadow 160ms ease;
 }
+
+.nav-icon-violet { color: var(--primary); }
+.nav-icon-pink { color: var(--highlight); }
+.nav-icon-cyan { color: var(--cyan); }
+.nav-icon-amber { color: var(--amber); }
+.nav-icon-green { color: var(--success); }
+.nav-icon.is-selected { color: var(--highlight); filter: drop-shadow(0 0 6px color-mix(in oklab, var(--highlight) 55%, transparent)); }
+
+.topic-chip:nth-of-type(4n + 1):hover { border-color: color-mix(in oklab, var(--cyan) 70%, transparent); }
+.topic-chip:nth-of-type(4n + 2):hover { border-color: color-mix(in oklab, var(--highlight) 70%, transparent); }
+.topic-chip:nth-of-type(4n + 3):hover { border-color: color-mix(in oklab, var(--amber) 70%, transparent); }
+.topic-chip:nth-of-type(4n):hover { border-color: color-mix(in oklab, var(--success) 70%, transparent); }
+
+.highlight-tile-1 { color: var(--cyan); background-image: linear-gradient(145deg, color-mix(in oklab, var(--cyan) 13%, transparent), transparent); }
+.highlight-tile-2 { color: var(--highlight); background-image: linear-gradient(145deg, color-mix(in oklab, var(--highlight) 13%, transparent), transparent); }
+.highlight-tile-3 { color: var(--primary); background-image: linear-gradient(145deg, color-mix(in oklab, var(--primary) 14%, transparent), transparent); }
+.highlight-tile-4 { color: var(--amber); background-image: linear-gradient(145deg, color-mix(in oklab, var(--amber) 13%, transparent), transparent); }
 
 .profile-glow {
   background-image: radial-gradient(circle at 50% 38%, color-mix(in oklab, var(--highlight) 9%, transparent), transparent 34%);
