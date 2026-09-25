@@ -10,6 +10,7 @@ import {
   Image,
   Menu,
   MessageCircle,
+  Moon,
   MoreHorizontal,
   Palette,
   Paperclip,
@@ -18,6 +19,7 @@ import {
   Search,
   Send,
   ShieldCheck,
+  Sun,
   Trophy,
   UserPlus,
   Users,
@@ -64,13 +66,32 @@ type NavItem = {
   tone?: "violet" | "pink" | "cyan" | "amber" | "green";
 };
 
-type YaarzoTheme = "glass" | "cyber" | "neon";
+type YaarzoTheme = "glass" | "cyber" | "neon" | "black";
+type Appearance = "light" | "dark";
 
 const themeLabels: Record<YaarzoTheme, string> = {
   glass: "Premium Glass",
   cyber: "Cyberpunk",
   neon: "Neon Glass",
+  black: "Black",
 };
+
+function AppearanceToggle({ value, onChange }: { value: Appearance; onChange: (appearance: Appearance) => void }) {
+  const next = value === "dark" ? "light" : "dark";
+  return (
+    <Button
+      type="button"
+      variant="outline"
+      size="icon"
+      onClick={() => onChange(next)}
+      className="appearance-toggle size-8 shrink-0 border-border bg-secondary/70"
+      aria-label={`Switch to ${next} mode`}
+      title={`Switch to ${next} mode`}
+    >
+      {value === "dark" ? <Sun className="text-amber" /> : <Moon className="text-primary" />}
+    </Button>
+  );
+}
 
 function ThemePicker({ value, onChange, compact = false }: { value: YaarzoTheme; onChange: (theme: YaarzoTheme) => void; compact?: boolean }) {
   return (
@@ -163,6 +184,8 @@ function LeftSidebar({
   onClose,
   theme,
   onThemeChange,
+  appearance,
+  onAppearanceChange,
 }: {
   active: string;
   onSelect: (label: string) => void;
@@ -173,6 +196,8 @@ function LeftSidebar({
   onClose?: () => void;
   theme: YaarzoTheme;
   onThemeChange: (theme: YaarzoTheme) => void;
+  appearance: Appearance;
+  onAppearanceChange: (appearance: Appearance) => void;
 }) {
   return (
     <aside className={`${mobile ? "flex" : "hidden lg:flex"} premium-panel h-full w-[208px] shrink-0 flex-col border-r border-sidebar-border bg-sidebar`}>
@@ -192,7 +217,10 @@ function LeftSidebar({
       </div>
       <Navigation active={active} onSelect={onSelect} />
       <div className="space-y-2 border-t border-sidebar-border p-2.5">
-        <ThemePicker value={theme} onChange={onThemeChange} />
+        <div className="flex items-center gap-1.5">
+          <ThemePicker value={theme} onChange={onThemeChange} />
+          <AppearanceToggle value={appearance} onChange={onAppearanceChange} />
+        </div>
         <div className="flex items-center gap-2 rounded-md border border-sidebar-border bg-background/35 px-2 py-1.5">
           <div className="flex size-8 items-center justify-center rounded-full border border-border bg-secondary text-muted-foreground">
             <Users className="size-4" />
@@ -473,15 +501,30 @@ export function YaarzoChat() {
   const [members, setMembers] = useState<CodyMember[]>([]);
   const [membersLoading, setMembersLoading] = useState(false);
   const [theme, setTheme] = useState<YaarzoTheme>("glass");
+  const [appearance, setAppearance] = useState<Appearance>("dark");
 
   useEffect(() => {
     const savedTheme = window.localStorage.getItem("yaarzo-theme");
-    if (savedTheme === "glass" || savedTheme === "cyber" || savedTheme === "neon") setTheme(savedTheme);
+    const savedAppearance = window.localStorage.getItem("yaarzo-appearance");
+    if (savedTheme === "glass" || savedTheme === "cyber" || savedTheme === "neon" || savedTheme === "black") setTheme(savedTheme);
+    if (savedAppearance === "light" || savedAppearance === "dark") setAppearance(savedAppearance);
   }, []);
+
+  useEffect(() => {
+    const root = document.documentElement;
+    root.classList.remove("light", "dark", "theme-glass", "theme-cyber", "theme-neon", "theme-black");
+    root.classList.add(appearance, `theme-${theme}`);
+    root.style.colorScheme = appearance;
+  }, [appearance, theme]);
 
   const changeTheme = (nextTheme: YaarzoTheme) => {
     setTheme(nextTheme);
     window.localStorage.setItem("yaarzo-theme", nextTheme);
+  };
+
+  const changeAppearance = (nextAppearance: Appearance) => {
+    setAppearance(nextAppearance);
+    window.localStorage.setItem("yaarzo-appearance", nextAppearance);
   };
 
   const loadMembers = useCallback(async () => {
@@ -534,9 +577,9 @@ export function YaarzoChat() {
   };
 
   return (
-    <div className={`dark theme-${theme} h-dvh overflow-hidden bg-background text-foreground transition-colors duration-200`}>
+    <div className={`${appearance} theme-${theme} h-dvh overflow-hidden bg-background text-foreground transition-colors duration-200`}>
       <div className="flex h-full">
-        <LeftSidebar active={active} onSelect={selectNavigation} guestName={guestName} onGuestLogin={() => setGuestDialogOpen(true)} onLogout={logout} theme={theme} onThemeChange={changeTheme} />
+        <LeftSidebar active={active} onSelect={selectNavigation} guestName={guestName} onGuestLogin={() => setGuestDialogOpen(true)} onLogout={logout} theme={theme} onThemeChange={changeTheme} appearance={appearance} onAppearanceChange={changeAppearance} />
 
         <section className="flex min-w-0 flex-1 flex-col bg-background">
           <div className="premium-panel grid h-14 shrink-0 grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-2 border-b border-border bg-card px-2.5 lg:hidden">
@@ -546,7 +589,7 @@ export function YaarzoChat() {
             <div className="flex min-w-0 items-center justify-center gap-2 font-display font-extrabold">
               <HeartHandshake className="size-5 text-highlight" /> Yaarzo
             </div>
-            <div className="flex items-center gap-0.5"><ThemePicker compact value={theme} onChange={changeTheme} /><Button variant="ghost" size="icon" onClick={() => setMembersOpen(true)} aria-label="Open room members"><Users /></Button></div>
+            <div className="flex items-center gap-0.5"><ThemePicker compact value={theme} onChange={changeTheme} /><AppearanceToggle value={appearance} onChange={changeAppearance} /><Button variant="ghost" size="icon" onClick={() => setMembersOpen(true)} aria-label="Open room members"><Users /></Button></div>
           </div>
           <EmptyChat active={active} />
         </section>
@@ -559,7 +602,7 @@ export function YaarzoChat() {
         <div className="fixed inset-0 z-50 flex lg:hidden">
           <div className="absolute inset-0 bg-overlay" onClick={() => setLeftOpen(false)} aria-hidden="true" />
           <div className="relative h-full max-w-[86vw] shadow-2xl">
-            <LeftSidebar active={active} onSelect={selectNavigation} guestName={guestName} onGuestLogin={() => setGuestDialogOpen(true)} onLogout={logout} mobile onClose={() => setLeftOpen(false)} theme={theme} onThemeChange={changeTheme} />
+            <LeftSidebar active={active} onSelect={selectNavigation} guestName={guestName} onGuestLogin={() => setGuestDialogOpen(true)} onLogout={logout} mobile onClose={() => setLeftOpen(false)} theme={theme} onThemeChange={changeTheme} appearance={appearance} onAppearanceChange={changeAppearance} />
           </div>
         </div>
       ) : null}
