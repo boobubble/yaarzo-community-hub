@@ -72,7 +72,7 @@ function AdminChatrooms() {
 
       <AdminSection title="Room editor" description="Configuration areas prepared for Phase 2 wiring." className="mt-4">
         <div className="p-4">
-          <Tabs defaultValue={editorSections[0]}>
+          <Tabs defaultValue="General">
             <TabsList className="flex flex-wrap">{editorSections.map((section) => <TabsTrigger key={section} value={section}>{section}</TabsTrigger>)}</TabsList>
             {editorSections.map((section) => (
               <TabsContent key={section} value={section}>
