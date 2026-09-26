@@ -24,7 +24,7 @@ const quickActions = ["Create Chatroom", "Find User", "Review Reports", "Create 
 
 function AdminDashboard() {
   const [range, setRange] = useState<"7d" | "30d" | "90d">("7d");
-  const series = demoGrowth[range];
+  const series = demoGrowth[range] ?? [];
   const peak = Math.max(...series);
 
   return (

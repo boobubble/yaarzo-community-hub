@@ -19,6 +19,6 @@
 - [x] Verify all four themes remain readable in light and dark appearances
 - [x] Polish all light appearances with crisp white surfaces, stronger contrast, and restrained prism accents
 - [x] Add responsive navigation, members, and profile panel controls and drawers
-- [ ] Build the separate Phase 1 admin UI foundation and requested management screens
-- [ ] Exclude every admin route from indexing, sitemap discovery, and public navigation
-- [ ] Verify admin desktop/mobile behavior and preserve public Yaarzo/CodyChat flows
+- [x] Build the separate Phase 1 admin UI foundation and requested management screens
+- [x] Exclude every admin route from indexing, sitemap discovery, and public navigation
+- [x] Verify admin desktop/mobile behavior and preserve public Yaarzo/CodyChat flows
