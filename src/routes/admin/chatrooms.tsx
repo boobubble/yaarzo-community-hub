@@ -13,6 +13,10 @@ export const Route = createFileRoute("/admin/chatrooms")({
     meta: [
       { title: "Chatroom Management — Yaarzo Admin" },
       { name: "description", content: "Internal Yaarzo chatroom management preview." },
+      { property: "og:title", content: "Chatroom Management — Yaarzo Admin" },
+      { property: "og:description", content: "Internal Yaarzo chatroom management preview." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
       { name: "robots", content: "noindex, nofollow" },
       { name: "googlebot", content: "noindex, nofollow" },
     ],
@@ -28,7 +32,7 @@ function AdminChatrooms() {
     <>
       <AdminPageHeader
         title="Chatrooms"
-        description="Room inventory and configuration surfaces. Live CodyChat rooms are not wired into this screen yet."
+        description="Room inventory and configuration surfaces. Live rooms are not wired into this screen yet."
         actions={
           <Dialog>
             <DialogTrigger asChild><Button className="accent-button">Create Chatroom</Button></DialogTrigger>
@@ -77,7 +81,7 @@ function AdminChatrooms() {
             {editorSections.map((section) => (
               <TabsContent key={section} value={section}>
                 <div className="rounded-md border border-dashed p-6 text-sm text-muted-foreground">
-                  <span className="font-semibold text-foreground">{section}</span> settings will bind to existing CodyChat room configuration once backend wiring is approved. No data is loaded or saved now.
+                  <span className="font-semibold text-foreground">{section}</span> settings are not connected to a chat service. No data is loaded or saved now.
                 </div>
               </TabsContent>
             ))}

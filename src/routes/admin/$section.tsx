@@ -9,7 +9,11 @@ export const Route = createFileRoute("/admin/$section")({
       meta: [
         { title: `${title} — Yaarzo Admin` },
         { name: "description", content: `Internal Yaarzo ${title.toLowerCase()} administration area.` },
-        { name: "robots", content: "noindex, nofollow" },
+        { property: "og:title", content: `${title} — Yaarzo Admin` },
+      { property: "og:description", content: `Internal Yaarzo ${title.toLowerCase()} administration area.` },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
+      { name: "robots", content: "noindex, nofollow" },
         { name: "googlebot", content: "noindex, nofollow" },
       ],
     };

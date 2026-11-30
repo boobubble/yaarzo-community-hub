@@ -21,10 +21,6 @@ import { Route as AdminStaffRouteImport } from './routes/admin/staff'
 import { Route as AdminStickersRouteImport } from './routes/admin/stickers'
 import { Route as AdminSystemRouteImport } from './routes/admin/system'
 import { Route as AdminUsersRouteImport } from './routes/admin/users'
-import { Route as ApiChatGuestLoginRouteImport } from './routes/api/chat/guest-login'
-import { Route as ApiChatLogoutRouteImport } from './routes/api/chat/logout'
-import { Route as ApiChatMembersRouteImport } from './routes/api/chat/members'
-import { Route as ApiChatSessionRouteImport } from './routes/api/chat/session'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -86,26 +82,6 @@ const AdminUsersRoute = AdminUsersRouteImport.update({
   path: '/users',
   getParentRoute: () => AdminRoute,
 } as any)
-const ApiChatGuestLoginRoute = ApiChatGuestLoginRouteImport.update({
-  id: '/api/chat/guest-login',
-  path: '/api/chat/guest-login',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiChatLogoutRoute = ApiChatLogoutRouteImport.update({
-  id: '/api/chat/logout',
-  path: '/api/chat/logout',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiChatMembersRoute = ApiChatMembersRouteImport.update({
-  id: '/api/chat/members',
-  path: '/api/chat/members',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiChatSessionRoute = ApiChatSessionRouteImport.update({
-  id: '/api/chat/session',
-  path: '/api/chat/session',
-  getParentRoute: () => rootRouteImport,
-} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -120,10 +96,6 @@ export interface FileRoutesByFullPath {
   '/admin/system': typeof AdminSystemRoute
   '/admin/users': typeof AdminUsersRoute
   '/admin/': typeof AdminIndexRoute
-  '/api/chat/guest-login': typeof ApiChatGuestLoginRoute
-  '/api/chat/logout': typeof ApiChatLogoutRoute
-  '/api/chat/members': typeof ApiChatMembersRoute
-  '/api/chat/session': typeof ApiChatSessionRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -137,10 +109,6 @@ export interface FileRoutesByTo {
   '/admin/system': typeof AdminSystemRoute
   '/admin/users': typeof AdminUsersRoute
   '/admin': typeof AdminIndexRoute
-  '/api/chat/guest-login': typeof ApiChatGuestLoginRoute
-  '/api/chat/logout': typeof ApiChatLogoutRoute
-  '/api/chat/members': typeof ApiChatMembersRoute
-  '/api/chat/session': typeof ApiChatSessionRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -156,10 +124,6 @@ export interface FileRoutesById {
   '/admin/system': typeof AdminSystemRoute
   '/admin/users': typeof AdminUsersRoute
   '/admin/': typeof AdminIndexRoute
-  '/api/chat/guest-login': typeof ApiChatGuestLoginRoute
-  '/api/chat/logout': typeof ApiChatLogoutRoute
-  '/api/chat/members': typeof ApiChatMembersRoute
-  '/api/chat/session': typeof ApiChatSessionRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -176,10 +140,6 @@ export interface FileRouteTypes {
     | '/admin/system'
     | '/admin/users'
     | '/admin/'
-    | '/api/chat/guest-login'
-    | '/api/chat/logout'
-    | '/api/chat/members'
-    | '/api/chat/session'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -193,10 +153,6 @@ export interface FileRouteTypes {
     | '/admin/system'
     | '/admin/users'
     | '/admin'
-    | '/api/chat/guest-login'
-    | '/api/chat/logout'
-    | '/api/chat/members'
-    | '/api/chat/session'
   id:
     | '__root__'
     | '/'
@@ -211,20 +167,12 @@ export interface FileRouteTypes {
     | '/admin/system'
     | '/admin/users'
     | '/admin/'
-    | '/api/chat/guest-login'
-    | '/api/chat/logout'
-    | '/api/chat/members'
-    | '/api/chat/session'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AdminRoute: typeof AdminRouteWithChildren
   ChatroomRoute: typeof ChatroomRoute
-  ApiChatGuestLoginRoute: typeof ApiChatGuestLoginRoute
-  ApiChatLogoutRoute: typeof ApiChatLogoutRoute
-  ApiChatMembersRoute: typeof ApiChatMembersRoute
-  ApiChatSessionRoute: typeof ApiChatSessionRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -313,34 +261,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminUsersRouteImport
       parentRoute: typeof AdminRoute
     }
-    '/api/chat/guest-login': {
-      id: '/api/chat/guest-login'
-      path: '/api/chat/guest-login'
-      fullPath: '/api/chat/guest-login'
-      preLoaderRoute: typeof ApiChatGuestLoginRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/chat/logout': {
-      id: '/api/chat/logout'
-      path: '/api/chat/logout'
-      fullPath: '/api/chat/logout'
-      preLoaderRoute: typeof ApiChatLogoutRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/chat/members': {
-      id: '/api/chat/members'
-      path: '/api/chat/members'
-      fullPath: '/api/chat/members'
-      preLoaderRoute: typeof ApiChatMembersRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/chat/session': {
-      id: '/api/chat/session'
-      path: '/api/chat/session'
-      fullPath: '/api/chat/session'
-      preLoaderRoute: typeof ApiChatSessionRouteImport
-      parentRoute: typeof rootRouteImport
-    }
   }
 }
 
@@ -374,10 +294,6 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AdminRoute: AdminRouteWithChildren,
   ChatroomRoute: ChatroomRoute,
-  ApiChatGuestLoginRoute: ApiChatGuestLoginRoute,
-  ApiChatLogoutRoute: ApiChatLogoutRoute,
-  ApiChatMembersRoute: ApiChatMembersRoute,
-  ApiChatSessionRoute: ApiChatSessionRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

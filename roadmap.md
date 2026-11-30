@@ -22,3 +22,5 @@
 - [x] Build the separate Phase 1 admin UI foundation and requested management screens
 - [x] Exclude every admin route from indexing, sitemap discovery, and public navigation
 - [x] Verify admin desktop/mobile behavior and preserve public Yaarzo/CodyChat flows
+
+- [x] Remove CodyChat adapter, API routes, guest/session calls, and live roster polling without replacing the backend

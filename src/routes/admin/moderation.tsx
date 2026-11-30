@@ -11,6 +11,10 @@ export const Route = createFileRoute("/admin/moderation")({
     meta: [
       { title: "Moderation Center — Yaarzo Admin" },
       { name: "description", content: "Internal Yaarzo moderation preview." },
+      { property: "og:title", content: "Moderation Center — Yaarzo Admin" },
+      { property: "og:description", content: "Internal Yaarzo moderation preview." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
       { name: "robots", content: "noindex, nofollow" },
       { name: "googlebot", content: "noindex, nofollow" },
     ],
@@ -25,7 +29,7 @@ function AdminModeration() {
   return (
     <>
       <AdminPageHeader title="Moderation" description="Report queue and moderation concepts mirrored from the existing chat system. Nothing here changes live moderation state." />
-      <DemoBanner text="Moderation actions are not connected. CodyChat moderation internals remain untouched." />
+      <DemoBanner text="Moderation actions are not connected. No live moderation service is connected." />
 
       <AdminSection title="Moderation workspace">
         <div className="p-4">

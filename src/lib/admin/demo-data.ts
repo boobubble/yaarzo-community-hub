@@ -1,5 +1,5 @@
 // Isolated Phase 1 demo data for the admin preview only.
-// Never imported by public routes, CodyChat adapters, or API routes.
+// Never imported by public routes, chat adapters, or API routes.
 
 export const demoUsers = [
   { name: "Aarav", email: "aarav@example.com", type: "Registered", status: "Active", level: 12, coins: 1840, joined: "12 Mar 2026", active: "2 min ago" },

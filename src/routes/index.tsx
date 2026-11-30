@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { FormEvent, useCallback, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import {
   Bell,
   Compass,
@@ -25,20 +25,11 @@ import {
   UserPlus,
   Users,
   X,
-  LogOut,
 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import type { CodyMember } from "@/lib/codychat-adapter";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -178,9 +169,6 @@ function Navigation({ active, onSelect }: { active: string; onSelect: (label: st
 function LeftSidebar({
   active,
   onSelect,
-  guestName,
-  onGuestLogin,
-  onLogout,
   mobile,
   onClose,
   theme,
@@ -190,9 +178,6 @@ function LeftSidebar({
 }: {
   active: string;
   onSelect: (label: string) => void;
-  guestName: string | undefined;
-  onGuestLogin: () => void;
-  onLogout: () => void;
   mobile?: boolean;
   onClose?: () => void;
   theme: YaarzoTheme;
@@ -227,17 +212,18 @@ function LeftSidebar({
             <Users className="size-4" />
           </div>
           <div className="min-w-0 flex-1">
-            <p className="truncate text-[11px] font-bold text-foreground">{guestName ?? "Guest"}</p>
-            <p className="truncate text-[8px] text-muted-foreground">{guestName ? "Online through CodyChat" : "Continue to join chat"}</p>
+            <p className="truncate text-[11px] font-bold text-foreground">Guest</p>
+            <p className="truncate text-[8px] text-muted-foreground">Not signed in</p>
           </div>
           <Button
             variant="ghost"
             size="icon"
-            onClick={guestName ? onLogout : onGuestLogin}
-            aria-label={guestName ? "Log out" : "Continue as guest"}
+            disabled
+            aria-label="Guest login unavailable"
+            title="Guest login unavailable"
             className="size-8 text-muted-foreground"
           >
-            {guestName ? <LogOut /> : <MoreHorizontal />}
+            <MoreHorizontal />
           </Button>
         </div>
       </div>
@@ -245,13 +231,13 @@ function LeftSidebar({
   );
 }
 
-function MembersPanel({ members, loading, onClose, onSelectMember }: { members: CodyMember[]; loading: boolean; onClose: () => void; onSelectMember: (member: CodyMember) => void }) {
+function MembersPanel({ onClose }: { onClose: () => void }) {
   return (
     <aside className="premium-panel flex h-full w-[202px] shrink-0 flex-col border-l border-border bg-card">
       <header className="flex h-[68px] items-center justify-between border-b border-border px-3.5">
         <div>
           <h2 className="text-[13px] font-extrabold text-foreground">Members</h2>
-          <p className="mt-0.5 text-[9px] text-muted-foreground">{members.length ? `${members.length} online` : "Room roster"}</p>
+          <p className="mt-0.5 text-[9px] text-muted-foreground">Room roster</p>
         </div>
         <Button variant="ghost" size="icon" onClick={onClose} aria-label="Close members" title="Close members" className="text-muted-foreground">
           <X />
@@ -263,159 +249,44 @@ function MembersPanel({ members, loading, onClose, onSelectMember }: { members: 
           <Input disabled aria-label="Search room members" placeholder="Search members…" className="h-8 bg-background/45 pl-7 text-[9px]" />
         </div>
       </div>
-      {members.length ? (
-        <div className="min-h-0 flex-1 space-y-0.5 overflow-y-auto p-2 scrollbar-none">
-          {members.map((member) => (
-            <button
-              type="button"
-              key={member.id}
-              onClick={() => onSelectMember(member)}
-              aria-label={`Open ${member.name}'s profile`}
-              className="member-row group flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-left hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-            >
-              <div className="relative size-8 shrink-0">
-                {member.avatar ? (
-                  <img src={member.avatar} alt="" className="size-8 rounded-full border border-border object-cover" referrerPolicy="no-referrer" />
-                ) : (
-                  <div className="flex size-8 items-center justify-center rounded-full border border-border bg-secondary text-muted-foreground"><Users className="size-3.5" /></div>
-                )}
-                <span className="absolute bottom-0 right-0 size-2.5 rounded-full border-2 border-card bg-success shadow-brand" />
-              </div>
-              <div className="min-w-0 flex-1">
-                <p className="truncate text-[10px] font-bold text-foreground">{member.name}</p>
-                <p className="truncate text-[8px] text-muted-foreground">
-                  {[member.gender, member.level !== undefined ? `Level ${member.level}` : undefined].filter(Boolean).join(" · ") || "Online"}
-                </p>
-              </div>
-              <CircleUser className="size-3.5 shrink-0 text-muted-foreground transition-colors group-hover:text-primary" aria-hidden="true" />
-            </button>
-          ))}
+      <div className="flex flex-1 flex-col items-center justify-center px-7 text-center">
+        <div className="mb-4 flex size-14 items-center justify-center rounded-full border border-border bg-secondary text-muted-foreground">
+          <Users className="size-6" />
         </div>
-      ) : (
-        <div className="flex flex-1 flex-col items-center justify-center px-7 text-center">
-          <div className="mb-4 flex size-14 items-center justify-center rounded-full border border-border bg-secondary text-muted-foreground">
-            <Users className="size-6" />
-          </div>
-          <h3 className="text-sm font-bold text-foreground">{loading ? "Loading room members" : "Continue as Guest"}</h3>
-          <p className="mt-2 text-xs leading-5 text-muted-foreground">
-            {loading ? "Checking CodyChat’s live member list." : "Sign in to view CodyChat’s real online users."}
-          </p>
-        </div>
-      )}
+        <h3 className="text-sm font-bold text-foreground">Members unavailable</h3>
+        <p className="mt-2 text-xs leading-5 text-muted-foreground">No chat service connected.</p>
+      </div>
       <div className="border-t border-border p-3">
         <p className="text-[8px] font-bold uppercase text-muted-foreground">Profile preview</p>
         <div className="mt-2 rounded-md border border-dashed border-border px-3 py-3 text-center text-[9px] leading-4 text-muted-foreground">
-          Tap a member to open their profile.
+          No member profiles available.
         </div>
       </div>
     </aside>
   );
 }
 
-function GuestLoginDialog({ open, onOpenChange, onAuthenticated }: { open: boolean; onOpenChange: (open: boolean) => void; onAuthenticated: (nickname: string) => void }) {
-  const [gender, setGender] = useState("");
-  const [error, setError] = useState("");
-  const [submitting, setSubmitting] = useState(false);
-
-  const submit = async (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    setError("");
-    setSubmitting(true);
-    const data = new FormData(event.currentTarget);
-    data.set("gender", gender);
-    try {
-      const response = await fetch("/api/chat/guest-login", { method: "POST", body: data });
-      const result = (await response.json()) as { authenticated?: boolean; guest?: { nickname?: string }; error?: string };
-      if (!response.ok || !result.authenticated || !result.guest?.nickname) {
-        setError(result.error ?? "CodyChat could not complete the login.");
-        return;
-      }
-      onAuthenticated(result.guest.nickname);
-      onOpenChange(false);
-    } catch {
-      setError("CodyChat is unavailable. Please try again.");
-    } finally {
-      setSubmitting(false);
-    }
-  };
-
-  return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-sm border-border bg-card">
-        <DialogHeader>
-          <DialogTitle>Continue as Guest</DialogTitle>
-          <DialogDescription>Enter the details required by CodyChat.</DialogDescription>
-        </DialogHeader>
-        <form onSubmit={submit} className="space-y-4">
-          <div className="space-y-1.5">
-            <label htmlFor="guest-nickname" className="text-xs font-semibold text-foreground">Nickname</label>
-            <Input id="guest-nickname" name="nickname" autoComplete="nickname" maxLength={64} required />
-          </div>
-          <div className="space-y-1.5">
-            <label className="text-xs font-semibold text-foreground">Gender</label>
-            <Select value={gender} onValueChange={setGender} required>
-              <SelectTrigger><SelectValue placeholder="Select gender" /></SelectTrigger>
-              <SelectContent>
-                <SelectItem value="1">Male</SelectItem>
-                <SelectItem value="2">Female</SelectItem>
-                <SelectItem value="3">Other</SelectItem>
-              </SelectContent>
-            </Select>
-          </div>
-          <div className="space-y-1.5">
-            <label htmlFor="guest-birth-date" className="text-xs font-semibold text-foreground">Birth date</label>
-            <Input id="guest-birth-date" name="birthDate" type="date" required />
-          </div>
-          {error ? <p role="alert" className="text-xs text-destructive">{error}</p> : null}
-          <Button type="submit" className="accent-button w-full" disabled={submitting || !gender}>
-            {submitting ? "Connecting…" : "Continue as Guest"}
-          </Button>
-        </form>
-      </DialogContent>
-    </Dialog>
-  );
-}
-
-type ProfileTarget = { kind: "self" } | { kind: "member"; member: CodyMember };
-
-function ProfilePanel({ target, guestName, onClose, onGuestLogin }: { target: ProfileTarget; guestName: string | undefined; onClose: () => void; onGuestLogin: () => void }) {
-  const member = target.kind === "member" ? target.member : undefined;
-  const title = member ? member.name : guestName ?? "My profile";
-  const subtitle = member
-    ? [member.gender, member.country].filter(Boolean).join(" · ") || "Online in this room"
-    : guestName
-      ? "Guest · CodyChat session"
-      : "Not signed in";
+function ProfilePanel({ onClose }: { onClose: () => void }) {
   return (
     <aside className="premium-panel flex h-full w-[224px] shrink-0 flex-col border-l border-border bg-sidebar">
       <header className="flex h-[68px] items-center justify-between border-b border-border px-3.5">
-        <p className="text-[10px] font-bold uppercase text-muted-foreground">{member ? "Member profile" : "My profile"}</p>
+        <p className="text-[10px] font-bold uppercase text-muted-foreground">My profile</p>
         <Button variant="ghost" size="icon" onClick={onClose} aria-label="Close profile" title="Close profile" className="size-8 text-muted-foreground">
           <X />
         </Button>
       </header>
       <div className="profile-glow flex flex-1 flex-col items-center justify-center overflow-y-auto px-4 text-center">
         <div className="profile-ring relative mb-4 flex size-20 items-center justify-center overflow-hidden rounded-full border-2 border-highlight/70 bg-highlight/10 shadow-highlight">
-          {member?.avatar ? (
-            <img src={member.avatar} alt="" className="size-full object-cover" referrerPolicy="no-referrer" />
-          ) : (
-            <CircleUser className="size-8 text-highlight" />
-          )}
+          <CircleUser className="size-8 text-highlight" />
         </div>
-        <h2 className="max-w-full truncate text-sm font-extrabold text-foreground">{title}</h2>
-        <p className="mt-1 text-[9px] text-muted-foreground">{subtitle}</p>
-        {member ? null : guestName ? (
-          <p className="mt-4 rounded-md border border-dashed border-border px-3 py-2 text-[9px] leading-4 text-muted-foreground">
-            Profile editing will be available once registered accounts are connected.
-          </p>
-        ) : (
-          <Button onClick={onGuestLogin} className="accent-button mt-4 h-8 w-full text-[10px]">Continue as guest</Button>
-        )}
+        <h2 className="max-w-full truncate text-sm font-extrabold text-foreground">My profile</h2>
+        <p className="mt-1 text-[9px] text-muted-foreground">Not signed in</p>
+        <Button disabled className="accent-button mt-4 h-8 w-full text-[10px]">Login unavailable</Button>
         <div className="mt-5 grid w-full grid-cols-3 gap-1.5">
           {[
             ["—", "Posts"],
             ["—", "Friends"],
-            [member?.level !== undefined ? String(member.level) : "—", "Level"],
+            ["—", "Level"],
           ].map(([value, label]) => (
             <div key={label} className="rounded-md border border-border bg-card py-2 text-center">
               <p className="text-sm font-extrabold text-foreground">{value}</p>
@@ -452,7 +323,7 @@ function EmptyChat({ active, controls }: { active: string; controls: PanelContro
             <span className="size-2 shrink-0 rounded-full bg-success shadow-brand" />
             <h1 className="truncate text-[13px] font-extrabold text-foreground">{isChat ? "Community Chat" : active}</h1>
           </div>
-          <p className="mt-1 truncate text-[11px] text-muted-foreground lg:text-xs">{isChat ? "Waiting for CodyChat connection" : "Yaarzo social space"}</p>
+          <p className="mt-1 truncate text-[11px] text-muted-foreground lg:text-xs">{isChat ? "Chat service not connected" : "Yaarzo social space"}</p>
         </div>
         <div className="flex items-center gap-0.5">
           <Button variant="ghost" size="icon" aria-label="Search conversation" title="Search conversation" className="hidden size-8 text-muted-foreground sm:inline-flex">
@@ -503,7 +374,7 @@ function EmptyChat({ active, controls }: { active: string; controls: PanelContro
           <textarea
             disabled
             aria-label="Message"
-            placeholder="Connect CodyChat to send a message"
+            placeholder="Messaging unavailable"
             rows={1}
             className="max-h-28 min-h-9 flex-1 resize-none bg-transparent px-1 py-2 text-sm text-foreground outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed"
           />
@@ -525,7 +396,7 @@ export function YaarzoChat() {
   const [membersOpen, setMembersOpen] = useState(false);
   const [navDesktop, setNavDesktop] = useState(true);
   const [membersDesktop, setMembersDesktop] = useState(true);
-  const [profile, setProfile] = useState<ProfileTarget | null>(null);
+  const [profile, setProfile] = useState(false);
   const [isDesktop, setIsDesktop] = useState(true);
   const [wide, setWide] = useState(true);
 
@@ -548,10 +419,6 @@ export function YaarzoChat() {
       wideQuery.removeEventListener("change", sync);
     };
   }, []);
-  const [guestName, setGuestName] = useState<string>();
-  const [guestDialogOpen, setGuestDialogOpen] = useState(false);
-  const [members, setMembers] = useState<CodyMember[]>([]);
-  const [membersLoading, setMembersLoading] = useState(false);
   const [theme, setTheme] = useState<YaarzoTheme>("glass");
   const [appearance, setAppearance] = useState<Appearance>("dark");
 
@@ -579,54 +446,10 @@ export function YaarzoChat() {
     window.localStorage.setItem("yaarzo-appearance", nextAppearance);
   };
 
-  const loadMembers = useCallback(async () => {
-    if (!guestName) {
-      setMembers([]);
-      return;
-    }
-    setMembersLoading(true);
-    try {
-      const response = await fetch("/api/chat/members", { cache: "no-store" });
-      if (response.status === 401) {
-        setGuestName(undefined);
-        setMembers([]);
-        return;
-      }
-      const result = (await response.json()) as { members?: CodyMember[] };
-      if (response.ok && Array.isArray(result.members)) setMembers(result.members);
-    } finally {
-      setMembersLoading(false);
-    }
-  }, [guestName]);
-
-  useEffect(() => {
-    let activeRequest = true;
-    void fetch("/api/chat/session", { cache: "no-store" })
-      .then((response) => response.json())
-      .then((result: { authenticated?: boolean; guest?: { nickname?: string } }) => {
-        if (activeRequest && result.authenticated && result.guest?.nickname) setGuestName(result.guest.nickname);
-      })
-      .catch(() => undefined);
-    return () => { activeRequest = false; };
-  }, []);
-
-  useEffect(() => {
-    if (!guestName) return;
-    void loadMembers();
-    const interval = window.setInterval(() => void loadMembers(), 30000);
-    return () => window.clearInterval(interval);
-  }, [guestName, loadMembers]);
-
-  const logout = async () => {
-    await fetch("/api/chat/logout", { method: "POST" }).catch(() => undefined);
-    setGuestName(undefined);
-    setMembers([]);
-  };
-
   const closeDrawers = () => {
     setLeftOpen(false);
     setMembersOpen(false);
-    setProfile(null);
+    setProfile(false);
   };
 
   const selectNavigation = (label: string) => {
@@ -643,23 +466,23 @@ export function YaarzoChat() {
   const toggleMembers = () => {
     if (isDesktop) {
       setMembersDesktop((v) => !v);
-      if (!wide) setProfile(null);
+      if (!wide) setProfile(false);
       return;
     }
     const next = !membersOpen;
     closeDrawers();
     setMembersOpen(next);
   };
-  const openProfile = (target: ProfileTarget) => {
+  const openProfile = () => {
     if (!isDesktop) {
       setLeftOpen(false);
       setMembersOpen(false);
     }
-    setProfile(target);
+    setProfile(true);
   };
   const toggleMyProfile = () => {
-    if (profile?.kind === "self") return setProfile(null);
-    openProfile({ kind: "self" });
+    if (profile) return setProfile(false);
+    openProfile();
   };
 
   // Desktop: on narrower desktops, profile temporarily replaces members to protect chat width.
@@ -672,7 +495,7 @@ export function YaarzoChat() {
     if (!drawerOpen && !(isDesktop && profile)) return;
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
-        if (isDesktop) setProfile(null);
+        if (isDesktop) setProfile(false);
         else closeDrawers();
       }
     };
@@ -690,11 +513,11 @@ export function YaarzoChat() {
     onOpenMyProfile: toggleMyProfile,
     navOpen: isDesktop ? navDesktop : leftOpen,
     membersOpen: isDesktop ? showMembersInline : membersOpen,
-    profileOpen: profile?.kind === "self",
-    memberCount: members.length,
+    profileOpen: profile,
+    memberCount: 0,
   };
 
-  const sidebarProps = { active, onSelect: selectNavigation, guestName, onGuestLogin: () => setGuestDialogOpen(true), onLogout: logout, theme, onThemeChange: changeTheme, appearance, onAppearanceChange: changeAppearance };
+  const sidebarProps = { active, onSelect: selectNavigation, theme, onThemeChange: changeTheme, appearance, onAppearanceChange: changeAppearance };
 
   return (
     <div className={`${appearance} theme-${theme} h-dvh overflow-hidden bg-background text-foreground transition-colors duration-200`}>
@@ -705,8 +528,8 @@ export function YaarzoChat() {
           <EmptyChat active={active} controls={controls} />
         </section>
 
-        {showMembersInline ? <MembersPanel members={members} loading={membersLoading} onClose={() => setMembersDesktop(false)} onSelectMember={(member) => openProfile({ kind: "member", member })} /> : null}
-        {showProfileInline && profile ? <ProfilePanel target={profile} guestName={guestName} onClose={() => setProfile(null)} onGuestLogin={() => setGuestDialogOpen(true)} /> : null}
+        {showMembersInline ? <MembersPanel onClose={() => setMembersDesktop(false)} /> : null}
+        {showProfileInline && profile ? <ProfilePanel onClose={() => setProfile(false)} /> : null}
       </div>
 
       {drawerOpen ? (
@@ -716,14 +539,13 @@ export function YaarzoChat() {
             {leftOpen ? (
               <LeftSidebar {...sidebarProps} mobile onClose={closeDrawers} />
             ) : membersOpen ? (
-              <MembersPanel members={members} loading={membersLoading} onClose={closeDrawers} onSelectMember={(member) => openProfile({ kind: "member", member })} />
+              <MembersPanel onClose={closeDrawers} />
             ) : profile ? (
-              <ProfilePanel target={profile} guestName={guestName} onClose={closeDrawers} onGuestLogin={() => setGuestDialogOpen(true)} />
+              <ProfilePanel onClose={closeDrawers} />
             ) : null}
           </div>
         </div>
       ) : null}
-      <GuestLoginDialog open={guestDialogOpen} onOpenChange={setGuestDialogOpen} onAuthenticated={setGuestName} />
     </div>
   );
 }

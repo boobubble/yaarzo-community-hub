@@ -8,6 +8,10 @@ export const Route = createFileRoute("/admin/system")({
     meta: [
       { title: "System Health — Yaarzo Admin" },
       { name: "description", content: "Internal Yaarzo system status preview." },
+      { property: "og:title", content: "System Health — Yaarzo Admin" },
+      { property: "og:description", content: "Internal Yaarzo system status preview." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
       { name: "robots", content: "noindex, nofollow" },
       { name: "googlebot", content: "noindex, nofollow" },
     ],
@@ -15,7 +19,7 @@ export const Route = createFileRoute("/admin/system")({
   component: AdminSystem,
 });
 
-const services = ["Yaarzo App", "Supabase", "CodyChat", "Database", "Realtime", "Storage"];
+const services = ["Yaarzo App", "Chat Service", "Database", "Realtime", "Storage"];
 
 function AdminSystem() {
   return (

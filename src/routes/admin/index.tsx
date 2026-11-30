@@ -13,6 +13,10 @@ export const Route = createFileRoute("/admin/")({
     meta: [
       { title: "Admin Dashboard — Yaarzo Control Center" },
       { name: "description", content: "Internal Yaarzo administration dashboard preview." },
+      { property: "og:title", content: "Admin Dashboard — Yaarzo Control Center" },
+      { property: "og:description", content: "Internal Yaarzo administration dashboard preview." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
       { name: "robots", content: "noindex, nofollow" },
       { name: "googlebot", content: "noindex, nofollow" },
     ],

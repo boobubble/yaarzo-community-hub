@@ -11,3 +11,5 @@
 
 - Keep the Phase 1 admin console isolated under `/admin` with UI-only demo states; this prevents unverified admin actions from reaching Yaarzo or CodyChat services.
 - Every `/admin` route must declare `noindex, nofollow` and sitemap exclusion; management screens must never enter public discovery.
+
+- Keep the public chat UI disconnected from external chat services until a replacement is explicitly requested; the removed adapter must not be silently reintroduced.

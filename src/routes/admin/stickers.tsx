@@ -11,6 +11,10 @@ export const Route = createFileRoute("/admin/stickers")({
     meta: [
       { title: "Stickers & Emoji — Yaarzo Admin" },
       { name: "description", content: "Internal Yaarzo sticker pack management preview." },
+      { property: "og:title", content: "Stickers & Emoji — Yaarzo Admin" },
+      { property: "og:description", content: "Internal Yaarzo sticker pack management preview." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
       { name: "robots", content: "noindex, nofollow" },
       { name: "googlebot", content: "noindex, nofollow" },
     ],
