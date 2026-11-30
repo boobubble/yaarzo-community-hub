@@ -24,3 +24,14 @@
 - [x] Verify admin desktop/mobile behavior and preserve public Yaarzo/CodyChat flows
 
 - [x] Remove CodyChat adapter, API routes, guest/session calls, and live roster polling without replacing the backend
+
+## Native Yaarzo chat (Supabase + AJAX)
+- [x] Audit project and propose chat architecture and schema (not applied)
+- [ ] Waiting on user: choose Lovable Cloud or own Supabase, and approve the schema
+- [ ] Apply schema, sign-in and guest sessions
+- [ ] Lobby messaging with history, sending states and polling
+- [ ] Presence and live Members panel
+- [ ] Rooms list, join/leave, private rooms
+- [ ] Direct messages, unread counts, read receipts, typing
+- [ ] Replies, reactions, report, block, moderator tools
+- [ ] RLS and logic tests, build
