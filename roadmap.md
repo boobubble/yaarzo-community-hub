@@ -27,7 +27,10 @@
 
 ## Native Yaarzo chat (Supabase + AJAX)
 - [x] Audit project and propose chat architecture and schema (not applied)
-- [ ] Waiting on user: choose Lovable Cloud or own Supabase, and approve the schema
+- [x] User chose their own Supabase project
+- [ ] Waiting on user: remove the empty Lovable Cloud backend and connect their own Supabase
+- [ ] Inspect user's existing Supabase auth/profile tables and adapt the schema
+- [ ] Waiting on user: approve the adapted schema before applying it
 - [ ] Apply schema, sign-in and guest sessions
 - [ ] Lobby messaging with history, sending states and polling
 - [ ] Presence and live Members panel
