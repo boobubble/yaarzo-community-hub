@@ -36,7 +36,9 @@
 - [x] User reviewed v3: fix DM delete read-only, retry authorization, guest Realtime; make all chat limits admin-configurable
 - [x] Write schema v4 + tests + concurrency tests (verified on a local test database, not applied)
 - [x] Admin → Chat Settings screen and server functions (live once the migration is applied and an admin signs in)
-- [ ] Waiting on user: approve schema v4
+- [x] User reviewed v4: add Realtime policy preflight, transaction procedure, live admin verification
+- [x] Write schema v5 + tests; preflight/rollback tests and live Admin Panel check on a disposable stack (not applied)
+- [ ] Waiting on user: approve schema v5
 - [ ] Apply schema, sign-in and guest sessions
 - [ ] Lobby messaging with history, sending states and polling
 - [ ] Presence and live Members panel
