@@ -30,8 +30,10 @@
 - [x] User chose their own Supabase project
 - [x] User removed Lovable Cloud and connected their own Supabase (eryvhdthinvdhsbmvwyj)
 - [x] Inspect connected Supabase (fresh, empty) and write revised schema v2 (not applied)
-- [ ] Waiting on user: approve schema v2 before applying it
-- [ ] Waiting on user: refresh the Supabase connection so the app's server settings point at the new project
+- [x] User reviewed v2: revise rate limiting, helper functions, grants, DM privacy, naming, tests, Vercel target
+- [x] Write schema v3 + RLS/logic tests + concurrency tests (verified on a local test database, not applied)
+- [x] Confirm app settings already point at the connected project (no change needed)
+- [ ] Waiting on user: approve schema v3 and the product rules listed in the v3 review
 - [ ] Apply schema, sign-in and guest sessions
 - [ ] Lobby messaging with history, sending states and polling
 - [ ] Presence and live Members panel
