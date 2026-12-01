@@ -53,7 +53,7 @@ export const chatRoomGuestSchema = z.object({
 export type ChatRoomGuestAccess = z.infer<typeof chatRoomGuestSchema>;
 
 export const chatAdminSettingsSchema = z.object({
-  settings: chatBehaviourSchema.passthrough(),
+  settings: chatBehaviourSchema,
   rate_limits: z.object(
     Object.fromEntries(RATE_LIMIT_ACTIONS.map((a) => [a, rateLimitSchema])) as Record<RateLimitAction, typeof rateLimitSchema>,
   ),
@@ -61,15 +61,17 @@ export const chatAdminSettingsSchema = z.object({
 });
 export type ChatAdminSettings = z.infer<typeof chatAdminSettingsSchema>;
 
+const rateLimitPatchSchema = rateLimitSchema.partial().strict();
+
 // Partial update: only the fields the admin changed are sent.
 export const chatSettingsUpdateSchema = z
   .object({
     settings: chatBehaviourSchema.partial().strict().optional(),
     rate_limits: z
       .object(
-        Object.fromEntries(RATE_LIMIT_ACTIONS.map((a) => [a, rateLimitSchema.partial().strict().optional()])) as Record<
+        Object.fromEntries(RATE_LIMIT_ACTIONS.map((a) => [a, rateLimitPatchSchema.optional()])) as Record<
           RateLimitAction,
-          z.ZodOptional<ReturnType<typeof rateLimitSchema.partial>>
+          z.ZodOptional<typeof rateLimitPatchSchema>
         >,
       )
       .strict()
@@ -83,8 +85,9 @@ export const chatSettingsAuditSchema = z.array(
     changed_at: z.string(),
     changed_by_name: z.string().nullable(),
     setting: z.string(),
-    old_value: z.unknown(),
-    new_value: z.unknown(),
+    // Serialised to text so the value crosses the server boundary as plain data
+    old_value: z.unknown().transform((v) => JSON.stringify(v ?? null)),
+    new_value: z.unknown().transform((v) => JSON.stringify(v ?? null)),
   }),
 );
 export type ChatSettingsAuditEntry = z.infer<typeof chatSettingsAuditSchema>[number];

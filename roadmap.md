@@ -33,7 +33,10 @@
 - [x] User reviewed v2: revise rate limiting, helper functions, grants, DM privacy, naming, tests, Vercel target
 - [x] Write schema v3 + RLS/logic tests + concurrency tests (verified on a local test database, not applied)
 - [x] Confirm app settings already point at the connected project (no change needed)
-- [ ] Waiting on user: approve schema v3 and the product rules listed in the v3 review
+- [x] User reviewed v3: fix DM delete read-only, retry authorization, guest Realtime; make all chat limits admin-configurable
+- [x] Write schema v4 + tests + concurrency tests (verified on a local test database, not applied)
+- [x] Admin → Chat Settings screen and server functions (live once the migration is applied and an admin signs in)
+- [ ] Waiting on user: approve schema v4
 - [ ] Apply schema, sign-in and guest sessions
 - [ ] Lobby messaging with history, sending states and polling
 - [ ] Presence and live Members panel

@@ -14,6 +14,7 @@ import { Route as AdminRouteImport } from './routes/admin'
 import { Route as ChatroomRouteImport } from './routes/chatroom'
 import { Route as AdminIndexRouteImport } from './routes/admin/index'
 import { Route as AdminSectionRouteImport } from './routes/admin/$section'
+import { Route as AdminChatSettingsRouteImport } from './routes/admin/chat-settings'
 import { Route as AdminChatroomsRouteImport } from './routes/admin/chatrooms'
 import { Route as AdminFeaturesRouteImport } from './routes/admin/features'
 import { Route as AdminModerationRouteImport } from './routes/admin/moderation'
@@ -45,6 +46,11 @@ const AdminIndexRoute = AdminIndexRouteImport.update({
 const AdminSectionRoute = AdminSectionRouteImport.update({
   id: '/$section',
   path: '/$section',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminChatSettingsRoute = AdminChatSettingsRouteImport.update({
+  id: '/chat-settings',
+  path: '/chat-settings',
   getParentRoute: () => AdminRoute,
 } as any)
 const AdminChatroomsRoute = AdminChatroomsRouteImport.update({
@@ -88,6 +94,7 @@ export interface FileRoutesByFullPath {
   '/admin': typeof AdminRouteWithChildren
   '/chatroom': typeof ChatroomRoute
   '/admin/$section': typeof AdminSectionRoute
+  '/admin/chat-settings': typeof AdminChatSettingsRoute
   '/admin/chatrooms': typeof AdminChatroomsRoute
   '/admin/features': typeof AdminFeaturesRoute
   '/admin/moderation': typeof AdminModerationRoute
@@ -101,6 +108,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/chatroom': typeof ChatroomRoute
   '/admin/$section': typeof AdminSectionRoute
+  '/admin/chat-settings': typeof AdminChatSettingsRoute
   '/admin/chatrooms': typeof AdminChatroomsRoute
   '/admin/features': typeof AdminFeaturesRoute
   '/admin/moderation': typeof AdminModerationRoute
@@ -116,6 +124,7 @@ export interface FileRoutesById {
   '/admin': typeof AdminRouteWithChildren
   '/chatroom': typeof ChatroomRoute
   '/admin/$section': typeof AdminSectionRoute
+  '/admin/chat-settings': typeof AdminChatSettingsRoute
   '/admin/chatrooms': typeof AdminChatroomsRoute
   '/admin/features': typeof AdminFeaturesRoute
   '/admin/moderation': typeof AdminModerationRoute
@@ -132,6 +141,7 @@ export interface FileRouteTypes {
     | '/admin'
     | '/chatroom'
     | '/admin/$section'
+    | '/admin/chat-settings'
     | '/admin/chatrooms'
     | '/admin/features'
     | '/admin/moderation'
@@ -145,6 +155,7 @@ export interface FileRouteTypes {
     | '/'
     | '/chatroom'
     | '/admin/$section'
+    | '/admin/chat-settings'
     | '/admin/chatrooms'
     | '/admin/features'
     | '/admin/moderation'
@@ -159,6 +170,7 @@ export interface FileRouteTypes {
     | '/admin'
     | '/chatroom'
     | '/admin/$section'
+    | '/admin/chat-settings'
     | '/admin/chatrooms'
     | '/admin/features'
     | '/admin/moderation'
@@ -210,6 +222,13 @@ declare module '@tanstack/react-router' {
       path: '/$section'
       fullPath: '/admin/$section'
       preLoaderRoute: typeof AdminSectionRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/chat-settings': {
+      id: '/admin/chat-settings'
+      path: '/chat-settings'
+      fullPath: '/admin/chat-settings'
+      preLoaderRoute: typeof AdminChatSettingsRouteImport
       parentRoute: typeof AdminRoute
     }
     '/admin/chatrooms': {
@@ -266,6 +285,7 @@ declare module '@tanstack/react-router' {
 
 interface AdminRouteChildren {
   AdminSectionRoute: typeof AdminSectionRoute
+  AdminChatSettingsRoute: typeof AdminChatSettingsRoute
   AdminChatroomsRoute: typeof AdminChatroomsRoute
   AdminFeaturesRoute: typeof AdminFeaturesRoute
   AdminModerationRoute: typeof AdminModerationRoute
@@ -278,6 +298,7 @@ interface AdminRouteChildren {
 
 const AdminRouteChildren: AdminRouteChildren = {
   AdminSectionRoute: AdminSectionRoute,
+  AdminChatSettingsRoute: AdminChatSettingsRoute,
   AdminChatroomsRoute: AdminChatroomsRoute,
   AdminFeaturesRoute: AdminFeaturesRoute,
   AdminModerationRoute: AdminModerationRoute,

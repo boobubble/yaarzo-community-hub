@@ -9,7 +9,9 @@
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
 
-- Keep the Phase 1 admin console isolated under `/admin` with UI-only demo states; this prevents unverified admin actions from reaching Yaarzo or CodyChat services.
+- Keep the Phase 1 admin console isolated under `/admin` with UI-only demo states, except Admin → Chat Settings; this prevents unverified admin actions from reaching Yaarzo or CodyChat services.
+- Chat limits, durations and rules live only in the `chat_settings` / `chat_rate_limit_settings` tables and are changed through the admin-checked `chat_admin_*` database functions, called as the signed-in user from `src/lib/chat/chat-settings.functions.ts`; never hardcode or enforce them in app code, so admins can change them without a deploy.
+- Guests get no Realtime access; they receive chat updates by server polling, because guests hold no token Realtime policies can verify.
 - Every `/admin` route must declare `noindex, nofollow` and sitemap exclusion; management screens must never enter public discovery.
 
 - Keep the public chat UI disconnected from external chat services until a replacement is explicitly requested; the removed adapter must not be silently reintroduced.
